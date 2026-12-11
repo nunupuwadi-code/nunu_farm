@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>BRUNUXS FARM CONTROL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--g9:#0f3d22;--g8:#14532d;--g6:#1f7a45;--g1:#e6f1ea;--bg:#f2f4f3;--card:#fff;--tx:#1c2420;--mu:#68736d;--ln:#dde3df;--rd:#b42318;--am:#b7791f;--nav:64px}
+@media(prefers-color-scheme:dark){:root{--g1:#173524;--bg:#101412;--card:#1a201d;--tx:#e8eeea;--mu:#9aa6a0;--ln:#2a332e}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:5;background:var(--g8);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:17px;font-weight:700;flex:1;letter-spacing:.2px}
+header.top small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:18px}
+main{padding:14px 14px calc(var(--nav) + 96px + env(safe-area-inset-bottom,0px));max-width:720px;margin:auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin-bottom:6px}
+.mu{color:var(--mu);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:26px;color:var(--g8);line-height:1.1}
+@media(prefers-color-scheme:dark){.stat b{color:#7fd6a0}}
+.stat span{font-size:13px;color:var(--mu)}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--g1);color:var(--g6);font-weight:600}
+.tag.off{background:var(--bg);color:var(--mu);border:1px solid var(--ln)}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--g8);color:#fff;font-weight:600;width:100%}
+.btn.sec{background:var(--card);color:var(--g8);border:1.5px solid var(--g8)}
+.btn.dan{background:var(--card);color:var(--rd);border:1.5px solid var(--rd)}
+.btn.sm{min-height:40px;width:auto;font-size:14px;padding:0 14px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.fab{position:fixed;right:16px;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom,0px));z-index:6;width:auto;padding:0 22px;border-radius:99px;box-shadow:0 6px 18px rgba(15,61,34,.35);max-width:calc(100% - 32px)}
+nav.bar{position:fixed;bottom:0;left:0;right:0;z-index:7;background:var(--card);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bar a{flex:1;height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--mu);font-size:11.5px}
+nav.bar a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.bar a.on{color:var(--g8);font-weight:700}
+@media(prefers-color-scheme:dark){nav.bar a.on{color:#7fd6a0}}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--card)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #7fd6a0;outline-offset:1px}
+.err{color:var(--rd);font-size:14px;margin-top:10px;min-height:20px}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h3{font-size:18px;margin-bottom:4px}
+.empty{text-align:center;padding:30px 16px}
+.empty .ic{font-size:38px}
+.auth{min-height:100%;background:var(--g9);display:flex;flex-direction:column;justify-content:center;padding:24px 18px}
+.auth .logo{color:#fff;text-align:center;margin-bottom:20px}
+.auth .logo img{width:72px;height:72px;border-radius:18px}
+.auth .logo h1{font-size:22px;margin-top:10px}
+.auth .logo p{opacity:.75;font-size:14px}
+.auth .card{max-width:420px;width:100%;margin:auto}
+.bar-in{height:8px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:8px}
+.bar-in i{display:block;height:100%;background:var(--g6)}
+.menu a{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--ln);text-decoration:none;color:inherit}
+.menu a:last-child{border:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 80px);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:30;font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini div{background:var(--g1);border-radius:10px;padding:8px 4px;text-align:center}.mini b{display:block;font-size:20px;color:var(--g8)}.mini span{font-size:11.5px;color:var(--mu)}
+@media(prefers-color-scheme:dark){.mini b{color:#7fd6a0}}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+button.rw{display:block;width:100%;text-align:left;cursor:pointer}
+.kor{font-size:12.5px;color:var(--am);margin-top:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs a{flex:1;white-space:nowrap;text-align:center;padding:10px 12px;border-radius:99px;border:1.5px solid var(--ln);color:var(--mu);text-decoration:none;font-size:14px;min-height:44px}
+.tabs a.on{background:var(--g8);color:#fff;border-color:var(--g8);font-weight:600}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px}.tb th,.tb td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}
+.bt{text-decoration:line-through;opacity:.65}.bt .kor{text-decoration:none}
+.big{font-size:30px;font-weight:700;line-height:1.2;margin:4px 0}.pos{color:var(--g6)}.neg{color:var(--rd)}
+@media(prefers-color-scheme:dark){.pos{color:#7fd6a0}}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}.kv:last-child{border:0}.kv.tot{font-size:16px}.kv.sub{font-size:13.5px;color:var(--mu);padding:5px 0 5px 14px}
+.stk{display:flex;height:12px;border-radius:9px;overflow:hidden;background:var(--ln);margin:8px 0}.stk i{display:block;height:100%}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.est{border:1.5px dashed var(--am)}
+.al{border-left:6px solid var(--c)}.lv-merah{--c:#b42318}.lv-kuning{--c:#b7791f}.lv-hijau{--c:#1f7a45}.lv-info{--c:#8a948f}
+.lvt{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--c);color:#fff;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.big2{font-size:14px;padding:7px 14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ===== Database (IndexedDB) =====
+ Semua data turunan membawa kandangId + siklusId supaya data antar-kandang/siklus tidak tercampur. */
+const DBN="brunuxs_farm",STORES={
+ buktiKeuangan:{k:"id"},
+ standarCobb:{k:"id",i:["strain"]},
+ jenisPakan:{k:"id"},
+ pembelianPakan:{k:"id",i:["siklusId","kandangId","jenisId"]},
+ jadwalPakan:{k:"id",i:["siklusId"]},
+ pengguna:{k:"id",i:["username"]},
+ peternakan:{k:"id"},
+ kandang:{k:"id"},
+ siklus:{k:"id",i:["kandangId"]},
+ // Disiapkan untuk tahap berikutnya (belum dipakai di antarmuka):
+ monitoring:{k:"id",i:["siklusId","kandangId"]},
+ beratBadan:{k:"id",i:["siklusId","kandangId"]},
+ pakan:{k:"id",i:["siklusId","kandangId"]},
+ keuangan:{k:"id",i:["siklusId","kandangId"]}
+};
+let _db;
+const open=()=>_db||(_db=new Promise((ok,no)=>{const r=indexedDB.open(DBN,3);
+ r.onupgradeneeded=()=>{const d=r.result;for(const[n,s]of Object.entries(STORES)){if(d.objectStoreNames.contains(n))continue;const o=d.createObjectStore(n,{keyPath:s.k});(s.i||[]).forEach(x=>o.createIndex(x,x))}};
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const run=async(s,m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+const dbAll=s=>run(s,"readonly",o=>o.getAll());
+const dbGet=(s,k)=>run(s,"readonly",o=>o.get(k));
+const dbPut=(s,v)=>run(s,"readwrite",o=>o.put(v));
+const dbDel=(s,k)=>run(s,"readwrite",o=>o.delete(k));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ===== Util ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+/* ===== Perhitungan (diuji di tes-perhitungan.js) ===== */
+/*HITUNG*/
+const hariAntara=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);
+const umurHari=(doc,sampai)=>Math.max(1,hariAntara(doc,sampai)+1); // umur = tanggal - DOC + 1
+function hitung(s,rs,hariIni){
+ const mati=rs.reduce((t,r)=>t+r.mati,0),afkir=rs.reduce((t,r)=>t+r.afkir,0),doc=Number(s.jumlahDoc);
+ const akhir=s.status==="selesai"&&s.tglSelesai?s.tglSelesai:hariIni;
+ return{umur:umurHari(s.tglMasuk,akhir),mati,afkir,hidup:doc-mati-afkir,mortalitas:doc?mati/doc*100:0,afkirPct:doc?afkir/doc*100:0}}
+function validasiHarian(p){
+ if(p.mati===""||p.afkir===""||p.mati==null||p.afkir==null)return"Isi jumlah mati dan afkir. Isi 0 jika tidak ada.";
+ const m=Number(p.mati),a=Number(p.afkir);
+ if(!Number.isInteger(m)||!Number.isInteger(a))return"Jumlah harus bilangan bulat.";
+ if(m<0||a<0)return"Jumlah tidak boleh negatif.";
+ if(!p.tanggal)return"Isi tanggal pencatatan.";
+ if(p.tanggal<p.tglMasuk)return"Tanggal tidak boleh sebelum ayam masuk.";
+ if(p.tanggal>p.hariIni)return"Tanggal tidak boleh di masa depan.";
+ if(p.tglSelesai&&p.tanggal>p.tglSelesai)return"Tanggal tidak boleh setelah siklus selesai.";
+ const sisa=p.doc-p.lain.reduce((t,r)=>t+r.mati+r.afkir,0);
+ if(m+a>sisa)return"Mati + afkir ("+(m+a)+") melebihi populasi tersedia ("+sisa+" ekor).";
+ return null}
+/*AKHIR*/
+/*HITUNG2*/
+const rata=(kg,n)=>kg*1000/n; // gram per ekor
+function targetBerat(std,umur){
+ const a=[...std].sort((x,y)=>x.umur-y.umur),e=a.find(r=>r.umur===umur);if(e)return{nilai:e.berat,interpolasi:false};
+ const lo=[...a].reverse().find(r=>r.umur<umur),hi=a.find(r=>r.umur>umur);if(!lo||!hi)return null;
+ return{nilai:lo.berat+(hi.berat-lo.berat)*(umur-lo.umur)/(hi.umur-lo.umur),interpolasi:true}}
+const analisaBerat=(aktual,target)=>target>0?{selisih:aktual-target,persen:aktual/target*100}:null;
+function parseStandar(teks){
+ const m=new Map();let n=0;
+ for(const baris of String(teks).split(/\r?\n/)){const b=baris.trim();if(!b)continue;n++;
+  const p=b.split(/[;\t,]/).map(x=>x.trim());
+  if(n===1&&isNaN(Number(p[0])))continue; // judul kolom
+  const u=Number(p[0]),w=Number(p[1]);
+  if(p.length<2||p[0]===""||p[1]===""||!Number.isInteger(u)||u<0||!(w>0))return{rows:[],error:"Baris tidak valid: \""+b+"\". Gunakan format: umur(hari), berat(gram)."};
+  m.set(u,w)}
+ const rows=[...m].map(([umur,berat])=>({umur,berat})).sort((a,b)=>a.umur-b.umur);
+ return{rows,error:rows.length?null:"Tidak ada data. Tempel data umur dan berat."}}
+function validasiBerat(p){
+ const n=Number(p.jumlah),kg=Number(p.totalKg);
+ if(p.jumlah===""||p.totalKg===""||p.jumlah==null||p.totalKg==null)return"Isi jumlah ayam dan total berat.";
+ if(!Number.isInteger(n)||n<=0)return"Jumlah ayam ditimbang harus bilangan bulat lebih dari 0.";
+ if(!(kg>0))return"Total berat harus lebih dari 0 kg.";
+ if(!p.tanggal)return"Isi tanggal sampling.";
+ if(p.tanggal<p.tglMasuk)return"Tanggal sampling tidak boleh sebelum ayam masuk.";
+ if(p.tanggal>p.hariIni)return"Tanggal sampling tidak boleh di masa depan.";
+ if(n>p.hidup)return"Jumlah ditimbang ("+n+") melebihi ayam hidup ("+p.hidup+" ekor).";
+ const r=rata(kg,n);if(r<20||r>8000)return"Rata-rata "+Math.round(r)+" g tidak masuk akal. Isi total berat dalam kilogram.";
+ return null}
+function validasiBeli(p){
+ if(p.kg===""||p.hargaKg===""||p.kg==null||p.hargaKg==null)return"Isi jumlah dan harga per kg.";
+ if(!(Number(p.kg)>0))return"Jumlah pembelian harus lebih dari 0 kg.";
+ if(!(Number(p.hargaKg)>=0))return"Harga tidak boleh negatif.";
+ if(!p.tanggal)return"Isi tanggal beli.";if(p.tanggal>p.hariIni)return"Tanggal tidak boleh di masa depan.";
+ return null}
+function validasiPakai(p){
+ if(p.diberi===""||p.diberi==null)return"Isi jumlah pakan yang diberikan.";
+ const d=Number(p.diberi),s=Number(p.sisa===""||p.sisa==null?0:p.sisa);
+ if(!(d>0))return"Pakan diberikan harus lebih dari 0 kg.";
+ if(!(s>=0))return"Sisa tidak boleh negatif.";
+ if(s>d)return"Sisa tidak boleh lebih besar dari pakan diberikan.";
+ if(!p.tanggal)return"Isi tanggal.";
+ if(p.tanggal<p.tglMasuk)return"Tanggal tidak boleh sebelum ayam masuk.";
+ if(p.tanggal>p.hariIni)return"Tanggal tidak boleh di masa depan.";
+ if(d>p.stok+1e-9)return"Stok tidak cukup. Tersedia "+(Math.round(p.stok*100)/100)+" kg.";
+ return null}
+const hidupPada=(s,rs,tg)=>Number(s.jumlahDoc)-rs.filter(r=>r.tanggal<=tg).reduce((t,r)=>t+r.mati+r.afkir,0);
+const stokJenis=(j,be,pk)=>Number(j.stokAwal||0)+be.filter(b=>!b.batal&&b.jenisId===j.id).reduce((t,b)=>t+b.kg,0)-pk.filter(p=>!p.batal&&p.jenisId===j.id).reduce((t,p)=>t+p.diberi,0);
+function konsumsiHarian(s,rs,pk){
+ const per={};pk.filter(p=>!p.batal).forEach(p=>{const x=per[p.tanggal]||(per[p.tanggal]={diberi:0,sisa:0});x.diberi+=p.diberi;x.sisa+=p.sisa});
+ let kum=0;return Object.keys(per).sort().map(t=>{const x=per[t],kons=x.diberi-x.sisa;kum+=kons;const h=hidupPada(s,rs,t);
+  return{tanggal:t,diberi:x.diberi,sisa:x.sisa,konsumsi:kons,kumulatif:kum,hidup:h,perEkorG:h>0?kons*1000/h:0}})}
+function estimasiKebutuhan(hr,hidup,hari){
+ const l=hr.slice(-3);if(!l.length||hidup<=0)return null;
+ const g=l.reduce((t,x)=>t+x.perEkorG,0)/l.length;return{perEkorG:g,kg:g*hidup*hari/1000}}
+function jadwalStatus(jd,pk,hari){
+ const out={},grp={};jd.forEach(j=>{(grp[j.siklusId+"|"+j.jenisId]=grp[j.siklusId+"|"+j.jenisId]||[]).push(j)});
+ for(const k in grp){const [sid,jid]=k.split("|"),n=pk.filter(p=>!p.batal&&p.siklusId===sid&&p.jenisId===jid&&p.tanggal===hari).length;
+  grp[k].sort((a,b)=>a.jam.localeCompare(b.jam)).forEach((j,i)=>out[j.id]=n>i)}
+ return out}
+/*AKHIR2*/
+/*HITUNG3*/
+const KAT_KELUAR=["Pembelian DOC","Vaksin","Obat","Vitamin","Sekam","Listrik","Air","Tenaga kerja","Transportasi","Lain-lain"];
+const KAT_MASUK=["Penjualan ayam","Penjualan kotoran","Pendapatan tambahan"];
+const nominalPenjualan=(kg,hargaKg)=>Math.round(kg*hargaKg);
+function validasiTrx(p){
+ const daftar=p.jenis==="keluar"?KAT_KELUAR:p.jenis==="masuk"?KAT_MASUK:null;
+ if(!daftar)return"Pilih jenis transaksi.";
+ if(!daftar.includes(p.kategori))return"Pilih kategori yang sesuai.";
+ if(!p.tanggal)return"Isi tanggal transaksi.";
+ if(p.tanggal>p.hariIni)return"Tanggal tidak boleh di masa depan.";
+ if(hariAntara(p.tglMasuk,p.tanggal)<-30)return"Tanggal terlalu jauh sebelum ayam masuk (maksimal 30 hari).";
+ if(p.kategori==="Penjualan ayam"){
+  const e=Number(p.ekor),kg=Number(p.kg),h=Number(p.hargaKg);
+  if(p.ekor===""||p.kg===""||p.hargaKg===""||p.ekor==null||p.kg==null||p.hargaKg==null)return"Isi jumlah ayam, total berat, dan harga per kg.";
+  if(!Number.isInteger(e)||e<=0)return"Jumlah ayam terjual harus bilangan bulat lebih dari 0.";
+  if(!(kg>0))return"Total berat terjual harus lebih dari 0 kg.";
+  if(!(h>0))return"Harga per kg harus lebih dari 0.";
+  if(kg*1000/e<100||kg*1000/e>8000)return"Berat rata-rata "+Math.round(kg*1000/e)+" g/ekor tidak masuk akal. Cek jumlah dan total berat.";
+  if((p.ekorTerjual||0)+e>p.hidup)return"Total ayam terjual ("+((p.ekorTerjual||0)+e)+") melebihi ayam hidup ("+p.hidup+" ekor).";
+  return null}
+ if(p.nominal===""||p.nominal==null)return"Isi nominal rupiah.";
+ const n=Number(p.nominal);
+ if(!Number.isInteger(n)||n<=0)return"Nominal harus bilangan bulat rupiah lebih dari 0.";
+ if(n>1e12)return"Nominal terlalu besar.";
+ return null}
+function ringkasKeuangan(p){
+ const ok=p.trx.filter(t=>!t.batal),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),keluar=ok.filter(t=>t.jenis==="keluar"),masuk=ok.filter(t=>t.jenis==="masuk");
+ const doc=sum(keluar.filter(t=>t.kategori==="Pembelian DOC"),t=>t.nominal),pakan=sum(p.beliPakan.filter(b=>!b.batal),b=>b.kg*b.hargaKg),ops=sum(keluar.filter(t=>t.kategori!=="Pembelian DOC"),t=>t.nominal);
+ const biaya=doc+pakan+ops,jual=masuk.filter(t=>t.kategori==="Penjualan ayam"),ekorJual=sum(jual,t=>t.ekor),kgJual=sum(jual,t=>t.kg),pendapatan=sum(masuk,t=>t.nominal),laba=pendapatan-biaya;
+ const perKat={};keluar.forEach(t=>{perKat[t.kategori]=(perKat[t.kategori]||0)+t.nominal});
+ const r={doc,pakan,ops,biaya,perKat,pendapatan,laba,margin:pendapatan>0?laba/pendapatan*100:null,ekorJual,kgJual,adaPenjualan:jual.length>0,est:null};
+ const e=p.estimasi,punyaEst=!p.selesai&&e&&e.bobotG>0&&e.hargaKg>0;
+ if(punyaEst){const sisa=Math.max(0,p.hidup-ekorJual),kg=sisa*e.bobotG/1000,pend=kg*e.hargaKg,tot=pendapatan+pend,lb=tot-biaya;
+  r.est={sisaEkor:sisa,kg,pendapatanSisa:pend,pendapatan:tot,laba:lb,margin:tot>0?lb/tot*100:null,kgTotal:kgJual+kg}}
+ r.perEkor=p.selesai&&ekorJual>0?{nilai:biaya/ekorJual,basis:"terjual"}:p.hidup>0?{nilai:biaya/p.hidup,basis:"hidup"}:null;
+ r.perKg=p.selesai&&kgJual>0?{nilai:biaya/kgJual,basis:"terjual"}:r.est&&r.est.kgTotal>0?{nilai:biaya/r.est.kgTotal,basis:"estimasi"}:null;
+ return r}
+/*AKHIR3*/
+/*HITUNG4*/
+const AMBANG0={mortKumMax:5,mortHarianMax:1,beratMinPersen:90,konsumsiTurunPersen:10,stokMinKg:100,jamCatat:"18:00"};
+const f2=x=>(Math.round(x*100)/100).toString().replace(".",",");
+const urutBy=k=>(a,b)=>String(a[k]).localeCompare(String(b[k]));
+const tambahHari=(t,n)=>new Date(Date.parse(t+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const fcr=(pakanKg,biomassaKg)=>biomassaKg>0?pakanKg/biomassaKg:null;
+function validasiAmbang(o){
+ const p=(v,a,b)=>v!==""&&v!=null&&Number(v)>a&&Number(v)<=b;
+ if(!p(o.mortKumMax,0,100))return"Batas mortalitas kumulatif harus 0–100%.";
+ if(!p(o.mortHarianMax,0,100))return"Batas mortalitas harian harus 0–100%.";
+ if(!p(o.beratMinPersen,0,100))return"Batas pencapaian berat harus 1–100%.";
+ if(!p(o.konsumsiTurunPersen,0,100))return"Batas penurunan konsumsi harus 1–100%.";
+ if(o.stokMinKg===""||o.stokMinKg==null||!(Number(o.stokMinKg)>=0))return"Stok minimum tidak boleh negatif.";
+ if(!/^\d\d:\d\d$/.test(o.jamCatat||""))return"Isi jam batas pencatatan harian.";
+ return null}
+function buatLaporan(j,D){
+ const s=D.s,doc=Number(s.jumlahDoc),dl=t=>(!D.dari||t>=D.dari)&&(!D.sampai||t<=D.sampai),akhir=D.sampai||D.hariIni,ya=t=>t<=akhir;
+ const ms=D.ms.filter(m=>m.siklusId===s.id).sort(urutBy("tanggal")),pkS=D.pk.filter(p=>p.siklusId===s.id);
+ let cm=0,ca=0;const hari=ms.map(m=>{cm+=m.mati;ca+=m.afkir;return{tanggal:m.tanggal,mati:m.mati,afkir:m.afkir,umur:umurHari(s.tglMasuk,m.tanggal),cm,ca,hidup:doc-cm-ca}});
+ const hs=hari.filter(h=>dl(h.tanggal)),sd=hari.filter(h=>ya(h.tanggal)),la=sd[sd.length-1],matiT=la?la.cm:0,afkirT=la?la.ca:0;
+ const bsx=D.bs.filter(b=>b.siklusId===s.id&&!b.batal).sort(urutBy("tanggal")),std=D.st.filter(x=>x.strain===s.strain).sort((a,b)=>a.umur-b.umur);
+ const trS=D.tr.filter(t=>t.siklusId===s.id&&!t.batal),beS=D.be.filter(b=>b.siklusId===s.id&&!b.batal);
+ const R={judul:"",ringkas:[],kolom:[],baris:[],grafik:null,catatan:[]},K=(l,f)=>({l,f});
+ const pk=hari.map(h=>h.umur);
+ if(j==="populasi"){R.judul="Laporan Populasi Ayam";
+  R.ringkas=[["DOC awal",doc,"int"],["Ayam hidup",doc-matiT-afkirT,"int"],["Total mati",matiT,"int"],["Total afkir",afkirT,"int"]];
+  R.kolom=[K("Tanggal","tgl"),K("Umur (hari)","int"),K("Mati","int"),K("Afkir","int"),K("Ayam hidup","int")];
+  R.baris=hs.map(h=>[h.tanggal,h.umur,h.mati,h.afkir,h.hidup]);
+  R.grafik={yl:"Ayam hidup (ekor)",series:[{nama:"Ayam hidup",tipe:"line",pts:hs.map(h=>[h.umur,h.hidup])}]}}
+ else if(j==="mortalitas"){R.judul="Laporan Mortalitas Harian dan Kumulatif";
+  R.ringkas=[["Total mati",matiT,"int"],["Mortalitas kumulatif",matiT/doc*100,"pct"]];
+  R.kolom=[K("Tanggal","tgl"),K("Umur (hari)","int"),K("Mati","int"),K("Mati kumulatif","int"),K("Mortalitas harian (% DOC)","pct"),K("Mortalitas kumulatif (%)","pct")];
+  R.baris=hs.map(h=>[h.tanggal,h.umur,h.mati,h.cm,h.mati/doc*100,h.cm/doc*100]);
+  R.grafik={yl:"% dari DOC",series:[{nama:"Harian (%)",tipe:"bar",pts:hs.map(h=>[h.umur,h.mati/doc*100])},{nama:"Kumulatif (%)",tipe:"line",pts:hs.map(h=>[h.umur,h.cm/doc*100])}]}}
+ else if(j==="afkir"){R.judul="Laporan Afkir";
+  R.ringkas=[["Total afkir",afkirT,"int"],["Persentase afkir",afkirT/doc*100,"pct"]];
+  R.kolom=[K("Tanggal","tgl"),K("Umur (hari)","int"),K("Afkir","int"),K("Afkir kumulatif","int"),K("Afkir kumulatif (%)","pct")];
+  R.baris=hs.map(h=>[h.tanggal,h.umur,h.afkir,h.ca,h.ca/doc*100]);
+  R.grafik={yl:"% dari DOC",series:[{nama:"Afkir kumulatif (%)",tipe:"line",pts:hs.map(h=>[h.umur,h.ca/doc*100])}]}}
+ else if(j==="berat"){R.judul="Laporan Berat Badan Aktual vs Target Cobb";
+  const br=b=>{const u=umurHari(s.tglMasuk,b.tanggal),rt=rata(b.totalKg,b.jumlah),t=targetBerat(std,u),a=analisaBerat(rt,t&&t.nilai);return{b,u,rt,t:t?t.nilai:null,sel:a?a.selisih:null,pc:a?a.persen:null}};
+  const all=bsx.map(br),rows=all.filter(x=>dl(x.b.tanggal)),l=all.filter(x=>ya(x.b.tanggal)).pop();
+  R.ringkas=l?[["Sampling terakhir",l.b.tanggal,"tgl"],["Berat rata-rata",l.rt,"g"],["Target Cobb",l.t,"g"],["Selisih",l.sel,"g"],["Pencapaian target",l.pc,"pct"]]:[["Sampling","belum ada","txt"]];
+  R.kolom=[K("Tanggal","tgl"),K("Umur (hari)","int"),K("Ayam ditimbang","int"),K("Rata-rata (g)","n1"),K("Target (g)","n1"),K("Selisih (g)","n1"),K("Pencapaian (%)","pct")];
+  R.baris=rows.map(x=>[x.b.tanggal,x.u,x.b.jumlah,x.rt,x.t,x.sel,x.pc]);
+  const mu=Math.max(7,...rows.map(x=>x.u))+3;
+  R.grafik={yl:"Berat (g)",series:[{nama:"Aktual",tipe:"line",pts:rows.map(x=>[x.u,x.rt])},{nama:"Target Cobb",tipe:"line",dash:1,pts:std.filter(x=>x.umur<=mu).map(x=>[x.umur,x.berat])}]};
+  if(!std.length)R.catatan.push("Standar Cobb untuk strain "+s.strain+" belum diisi (menu Berat → Standar Cobb).")}
+ else if(j==="konsumsi"){R.judul="Laporan Konsumsi Pakan";
+  const hr=konsumsiHarian(s,ms,pkS),as=hr.filter(x=>ya(x.tanggal)),la2=as[as.length-1];
+  R.ringkas=[["Pakan diberikan (kumulatif)",as.reduce((t,x)=>t+x.diberi,0),"kg"],["Estimasi termakan (kumulatif)",la2?la2.kumulatif:0,"kg"],["Konsumsi per ekor hidup (kumulatif)",as.reduce((t,x)=>t+x.perEkorG,0),"g"],["Rata-rata per ekor per hari",as.length?as.reduce((t,x)=>t+x.perEkorG,0)/as.length:null,"g"]];
+  R.kolom=[K("Tanggal","tgl"),K("Diberikan (kg)","n2"),K("Sisa (kg)","n2"),K("Termakan (kg)","n2"),K("Kumulatif (kg)","n2"),K("Ayam hidup","int"),K("g/ekor","n1")];
+  R.baris=hr.filter(x=>dl(x.tanggal)).map(x=>[x.tanggal,x.diberi,x.sisa,x.konsumsi,x.kumulatif,x.hidup,x.perEkorG]);
+  R.grafik={yl:"g per ekor",series:[{nama:"Konsumsi g/ekor",tipe:"line",pts:hr.filter(x=>dl(x.tanggal)).map(x=>[umurHari(s.tglMasuk,x.tanggal),x.perEkorG])}]};
+  R.catatan.push("Termakan = diberikan dikurangi sisa (estimasi).")}
+ else if(j==="stok"){R.judul="Laporan Stok Pakan";
+  const be2=D.be.filter(b=>ya(b.tanggal)),pk2=D.pk.filter(p=>ya(p.tanggal)),rows=D.j.map(x=>{const bl=be2.filter(b=>!b.batal&&b.jenisId===x.id).reduce((t,b)=>t+b.kg,0),pm=pk2.filter(p=>!p.batal&&p.jenisId===x.id).reduce((t,p)=>t+p.diberi,0),st=stokJenis(x,be2,pk2);return[x.nama,x.kategori,x.stokAwal,bl,pm,st,x.hargaKg,st*x.hargaKg]});
+  R.ringkas=[["Posisi stok per tanggal",akhir,"tgl"],["Total stok",rows.reduce((t,r)=>t+r[5],0),"kg"],["Nilai stok (harga master)",rows.reduce((t,r)=>t+r[7],0),"rp"]];
+  R.kolom=[K("Jenis pakan","txt"),K("Kategori","txt"),K("Stok awal (kg)","n2"),K("Dibeli (kg)","n2"),K("Diberikan (kg)","n2"),K("Stok akhir (kg)","n2"),K("Harga/kg","rp"),K("Nilai stok","rp")];R.baris=rows;
+  R.catatan.push("Stok gudang berlaku untuk semua kandang dan siklus, tidak terpengaruh filter kandang/siklus.")}
+ else if(j==="fcr"){R.judul="Laporan FCR";
+  const pakKum=t=>pkS.filter(p=>!p.batal&&p.tanggal<=t).reduce((x,p)=>x+p.diberi,0),rows=bsx.map(b=>{const h=hidupPada(s,ms,b.tanggal),rt=rata(b.totalKg,b.jumlah),bm=h*rt/1000,pa=pakKum(b.tanggal);return{b,u:umurHari(s.tglMasuk,b.tanggal),rt,h,bm,pa,f:fcr(pa,bm)}});
+  const l=rows.filter(x=>ya(x.b.tanggal)).pop(),kgJ=trS.filter(t=>t.kategori==="Penjualan ayam").reduce((t,x)=>t+x.kg,0),pakTot=pakKum(akhir);
+  R.ringkas=[["FCR terakhir (estimasi biomassa)",l?l.f:null,"n2"]];
+  if(kgJ>0)R.ringkas.push(["FCR aktual (pakan total / berat terjual)",fcr(pakTot,kgJ),"n2"]);
+  R.ringkas.push(["Pakan diberikan (kumulatif)",pakTot,"kg"]);
+  R.kolom=[K("Tanggal sampling","tgl"),K("Umur (hari)","int"),K("Rata-rata (g)","n1"),K("Ayam hidup","int"),K("Biomassa (kg)","n1"),K("Pakan kumulatif (kg)","n1"),K("FCR","n2")];
+  R.baris=rows.filter(x=>dl(x.b.tanggal)).map(x=>[x.b.tanggal,x.u,x.rt,x.h,x.bm,x.pa,x.f]);
+  R.grafik={yl:"FCR",series:[{nama:"FCR",tipe:"line",pts:rows.filter(x=>dl(x.b.tanggal)&&x.f!=null).map(x=>[x.u,x.f])}]};
+  R.catatan.push("FCR = pakan diberikan ÷ biomassa. Biomassa = ayam hidup × berat rata-rata sampling (estimasi); FCR aktual memakai berat ayam terjual.")}
+ else if(j==="pengeluaran"||j==="pendapatan"){const keluar=j==="pengeluaran";R.judul=keluar?"Laporan Pengeluaran":"Laporan Pendapatan";
+  let rows=trS.filter(t=>t.jenis===(keluar?"keluar":"masuk")).map(t=>[t.tanggal,t.kategori,(t.kategori==="Penjualan ayam"?num0(t.ekor)+" ekor, "+f2(t.kg)+" kg. ":"")+(t.keterangan||""),t.nominal]);
+  if(keluar)rows=rows.concat(beS.map(b=>[b.tanggal,"Pembelian pakan",f2(b.kg)+" kg @ "+Math.round(b.hargaKg)+" (menu Pakan)",b.kg*b.hargaKg]));
+  rows=rows.filter(r=>dl(r[0])).sort((a,b)=>a[0].localeCompare(b[0]));
+  const per={};rows.forEach(r=>{per[r[1]]=(per[r[1]]||0)+r[3]});
+  R.ringkas=Object.keys(per).map(k=>[k,per[k],"rp"]).concat([["Total",rows.reduce((t,r)=>t+r[3],0),"rp"]]);
+  R.kolom=[K("Tanggal","tgl"),K("Kategori","txt"),K("Keterangan","txt"),K("Nominal (Rp)","rp")];R.baris=rows}
+ else{R.judul="Laporan Laba Rugi per Siklus";
+  const rows=D.ss.map(x=>{const tr=D.tr.filter(t=>t.siklusId===x.id&&dl(t.tanggal)),be=D.be.filter(b=>b.siklusId===x.id&&dl(b.tanggal)),hid=hitungHidup(x,D.ms.filter(m=>m.siklusId===x.id)),r=ringkasKeuangan({trx:tr,beliPakan:be,hidup:hid,estimasi:null,selesai:x.status!=="aktif"}),k=D.ks.find(y=>y.id===x.kandangId);
+   return{id:x.id,r,b:[(k?k.nama:"?")+" · "+x.nama+(x.id===s.id?" •":""),x.status==="aktif"?"Berjalan":"Selesai",r.pendapatan,r.biaya,r.laba,r.margin,r.perEkor?r.perEkor.nilai:null,r.perKg?r.perKg.nilai:null]}});
+  const me=rows.find(x=>x.id===s.id).r;
+  R.ringkas=[["Siklus terpilih",(D.ks.find(y=>y.id===s.kandangId)||{nama:"?"}).nama+" · "+s.nama,"txt"],["Total pendapatan",me.pendapatan,"rp"],["Total biaya produksi",me.biaya,"rp"],[me.laba>=0?"Laba":"Rugi",Math.abs(me.laba),"rp"],["Margin",me.margin,"pct"]];
+  R.kolom=[K("Kandang · siklus","txt"),K("Status","txt"),K("Pendapatan","rp"),K("Biaya produksi","rp"),K("Laba/rugi","rp"),K("Margin (%)","pct"),K("Biaya/ekor","rp"),K("Biaya/kg","rp")];R.baris=rows.map(x=>x.b);
+  R.catatan.push("Setiap baris adalah satu siklus dan dihitung terpisah. Tanda • = siklus terpilih. Biaya pakan dari pembelian pakan.")}
+ return R}
+const num0=n=>Math.round(n).toString();
+const hitungHidup=(s,rs)=>Number(s.jumlahDoc)-rs.reduce((t,r)=>t+r.mati+r.afkir,0);
+function hitungPeringatan(D){
+ const A=D.ambang,out=[],nm=s=>((D.ks.find(k=>k.id===s.kandangId)||{}).nama||"?")+" · "+s.nama;
+ const P=(level,tipe,s,judul,detail)=>out.push({id:tipe+"|"+(s?s.id:"")+"|"+level,level,tipe,siklusId:s?s.id:null,judul,detail});
+ for(const s of D.ss.filter(x=>x.status==="aktif")){
+  const rs=D.ms.filter(m=>m.siklusId===s.id).sort(urutBy("tanggal")),doc=Number(s.jumlahDoc),mati=rs.reduce((t,r)=>t+r.mati,0),lr=rs[rs.length-1];
+  if(rs.length){const kum=mati/doc*100,har=lr.mati/doc*100,lv=kum>A.mortKumMax||har>A.mortHarianMax?"merah":kum>=.8*A.mortKumMax||har>=.8*A.mortHarianMax?"kuning":"hijau";
+   P(lv,"mortalitas",s,lv==="merah"?"Mortalitas melewati batas":lv==="kuning"?"Mortalitas mendekati batas":"Mortalitas aman",nm(s)+" · kumulatif "+f2(kum)+"% (batas "+A.mortKumMax+"%) · harian terakhir "+f2(har)+"% (batas "+A.mortHarianMax+"%)")}
+  else P("info","mortalitas",s,"Mortalitas: belum ada catatan harian",nm(s));
+  const std=D.st.filter(x=>x.strain===s.strain),lb=D.bs.filter(b=>b.siklusId===s.id&&!b.batal).sort(urutBy("tanggal")).pop();
+  if(lb){const rt=rata(lb.totalKg,lb.jumlah),t=targetBerat(std,umurHari(s.tglMasuk,lb.tanggal)),a=analisaBerat(rt,t&&t.nilai);
+   if(a){const lv=a.persen<A.beratMinPersen?"merah":a.persen<100?"kuning":"hijau";P(lv,"berat",s,lv==="hijau"?"Berat badan sesuai target":"Berat badan di bawah target",nm(s)+" · "+Math.round(rt)+" g vs target "+Math.round(t.nilai)+" g ("+f2(a.persen)+"%, batas merah "+A.beratMinPersen+"%)")}
+   else P("info","berat",s,"Berat: target Cobb belum tersedia untuk umur ini",nm(s))}
+  else P("info","berat",s,"Berat: belum ada sampling",nm(s));
+  const hr=konsumsiHarian(s,rs,D.pk.filter(p=>p.siklusId===s.id));
+  if(hr.length>=2&&hr[hr.length-2].perEkorG>0){const pr=hr[hr.length-2].perEkorG,ls=hr[hr.length-1].perEkorG,tr=(pr-ls)/pr*100,lv=tr>=2*A.konsumsiTurunPersen?"merah":tr>=A.konsumsiTurunPersen?"kuning":"hijau";
+   P(lv,"konsumsi",s,lv==="hijau"?"Konsumsi pakan normal":"Konsumsi pakan menurun",nm(s)+" · "+Math.round(ls)+" g/ekor vs "+Math.round(pr)+" g/ekor sebelumnya ("+(tr>0?"turun "+f2(tr):"naik "+f2(-tr))+"%, batas "+A.konsumsiTurunPersen+"%)")}
+  else P("info","konsumsi",s,"Konsumsi: data pakan belum cukup",nm(s));
+  const ada=t=>rs.some(r=>r.tanggal===t),kemarin=tambahHari(D.hariIni,-1);
+  if(ada(D.hariIni))P("hijau","catat",s,"Pencatatan harian sudah dilakukan",nm(s));
+  else if(kemarin>=s.tglMasuk&&!ada(kemarin))P("merah","catat",s,"Pencatatan harian terlewat",nm(s)+" · kemarin dan hari ini belum dicatat");
+  else if(D.jam>=A.jamCatat)P("kuning","catat",s,"Pencatatan hari ini belum dilakukan",nm(s)+" · batas jam "+A.jamCatat);
+  else P("info","catat",s,"Pencatatan hari ini belum dilakukan",nm(s)+" · batas jam "+A.jamCatat)}
+ for(const x of D.j){const st=stokJenis(x,D.be,D.pk),lv=st<=A.stokMinKg?"merah":st<=A.stokMinKg*1.5?"kuning":"hijau";
+  P(lv,"stok",{id:x.id},lv==="hijau"?"Stok "+x.nama+" aman":"Stok "+x.nama+(lv==="merah"?" di bawah minimum":" mendekati minimum"),f2(st)+" kg (minimum "+A.stokMinKg+" kg)")}
+ const u={merah:0,kuning:1,info:2,hijau:3};return out.sort((a,b)=>u[a.level]-u[b.level])}
+/*AKHIR4*/
+/*EKSPOR*/
+let _crcT;
+function crc32(b){const t=_crcT||(_crcT=Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0}));let r=-1;for(const x of b)r=(r>>>8)^t[(r^x)&255];return(r^-1)>>>0}
+function zipBytes(fs){
+ const parts=[],cen=[],u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>24&255],te=new TextEncoder();let off=0;
+ for(const f of fs){const nb=te.encode(f.n),c=crc32(f.d),L=f.d.length,h=[0x50,0x4b,3,4,...u16(20),...u16(0),...u16(0),...u16(0),...u16(0x5821),...u32(c),...u32(L),...u32(L),...u16(nb.length),...u16(0)];
+  parts.push(Uint8Array.from(h),nb,f.d);
+  cen.push(Uint8Array.from([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0x5821),...u32(c),...u32(L),...u32(L),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=h.length+nb.length+L}
+ const cs=cen.reduce((t,x)=>t+x.length,0),end=Uint8Array.from([0x50,0x4b,5,6,0,0,0,0,...u16(fs.length),...u16(fs.length),...u32(cs),...u32(off),0,0]),all=[...parts,...cen,end],out=new Uint8Array(all.reduce((t,x)=>t+x.length,0));
+ let p=0;for(const x of all){out.set(x,p);p+=x.length}return out}
+const kolHuruf=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const xe=s=>String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function xlsxBytes(nama,rows){
+ const sh=rows.map((r,i)=>`<row r="${i+1}">`+r.map((c,j)=>{if(c==null||c==="")return"";const o=typeof c==="object"?c:{v:c},a=kolHuruf(j)+(i+1),st=o.b?' s="1"':"";return typeof o.v==="number"&&isFinite(o.v)?`<c r="${a}"${st}><v>${o.v}</v></c>`:`<c r="${a}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`}).join("")+"</row>").join("");
+ const nc=Math.max(1,...rows.map(r=>r.length)),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RL="http://schemas.openxmlformats.org/officeDocument/2006/relationships",PK="http://schemas.openxmlformats.org/package/2006/relationships",OD="application/vnd.openxmlformats-officedocument.spreadsheetml.";
+ const f={"[Content_Types].xml":`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${OD}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${OD}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${OD}styles+xml"/></Types>`,
+  "_rels/.rels":`${H}<Relationships xmlns="${PK}"><Relationship Id="rId1" Type="${RL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+  "xl/workbook.xml":`${H}<workbook ${NS} xmlns:r="${RL}"><sheets><sheet name="${xe(nama.replace(/[\[\]:*?\/\\]/g,"").slice(0,31)||"Laporan")}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+  "xl/_rels/workbook.xml.rels":`${H}<Relationships xmlns="${PK}"><Relationship Id="rId1" Type="${RL}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RL}/styles" Target="styles.xml"/></Relationships>`,
+  "xl/styles.xml":`${H}<styleSheet ${NS}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+  "xl/worksheets/sheet1.xml":`${H}<worksheet ${NS}><cols><col min="1" max="${nc}" width="20" customWidth="1"/></cols><sheetData>${sh}</sheetData></worksheet>`};
+ return zipBytes(Object.entries(f).map(([n,d])=>({n,d:new TextEncoder().encode(d)})))}
+const latin=s=>String(s).replace(/−/g,"-").replace(/[^\x20-\x7E\xA0-\xFF]/g,"?");
+function pdfBytes(d){
+ const W=842,H=595,M=36,hal=[],pe=s=>latin(s).replace(/([\\()])/g,"\\$1");let y,isi;
+ const t=(x,yy,f,sz,s)=>isi.push(`BT /F${f} ${sz} Tf ${Math.round(x)} ${Math.round(yy)} Td (${pe(s)}) Tj ET`),baru=()=>{isi=[];hal.push(isi);y=H-M};
+ baru();t(M,y-14,2,14,d.judul);y-=34;if(d.sub){t(M,y,1,9,d.sub);y-=16}
+ for(const[a,b]of d.ringkas){t(M,y,1,10,a+": "+b);y-=14}
+ y-=8;const n=Math.max(1,d.kolom.length),cw=(W-2*M)/n,mc=Math.max(3,Math.floor(cw/4.6)),pot=s=>{s=latin(s);return s.length>mc?s.slice(0,mc-1)+".":s};
+ const baris=(r,f)=>{r.forEach((c,i)=>t(M+i*cw,y,f,8,pot(c)));y-=13},kepala=()=>{baris(d.kolom,2);isi.push(`${M} ${y+10} m ${W-M} ${y+10} l S`)};
+ if(d.kolom.length){if(y<M+60)baru();kepala();for(const r of d.baris){if(y<M+30){baru();kepala()}baris(r,1)}}
+ (d.catatan||[]).forEach(c=>{if(y<M+30)baru();y-=4;t(M,y,1,8,c);y-=12});
+ hal.forEach((p,i)=>p.push(`BT /F1 8 Tf ${M} 20 Td (${pe("BRUNUXS FARM CONTROL · halaman "+(i+1)+" dari "+hal.length)}) Tj ET`));
+ const ob=["<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"],kids=[];
+ hal.forEach(p=>{const c=p.join("\n");ob.push(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);const ci=ob.length;ob.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${ci} 0 R >>`);kids.push(ob.length+" 0 R")});
+ ob[1]=`<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${kids.length} >>`;
+ let s="%PDF-1.4\n";const off=[];ob.forEach((o,i)=>{off.push(s.length);s+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const x=s.length;s+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${ob.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+ return Uint8Array.from(s,ch=>ch.charCodeAt(0)&255)}
+/*AKHIREKSPOR*/
+/*CADANGAN*/
+const STORE_NAMES=["pengguna","peternakan","kandang","siklus","monitoring","beratBadan","pakan","keuangan","standarCobb","jenisPakan","pembelianPakan","jadwalPakan","buktiKeuangan"];
+const NAMA_APP="BRUNUXS FARM CONTROL";
+async function sidik(teks){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(teks));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function periksaRelasi(d){
+ const S=n=>new Set(d[n].map(x=>x.id)),K=S("kandang"),Si=S("siklus"),J=S("jenisPakan");
+ const c=[["siklus","kandangId",K],["monitoring","siklusId",Si],["monitoring","kandangId",K],["beratBadan","siklusId",Si],["pakan","siklusId",Si],["pakan","jenisId",J],["pembelianPakan","siklusId",Si],["pembelianPakan","jenisId",J],["jadwalPakan","siklusId",Si],["keuangan","siklusId",Si],["keuangan","kandangId",K]];
+ for(const[t,f,set]of c)if(d[t].some(x=>!set.has(x[f])))return"data "+t+" merujuk "+f+" yang tidak ada";
+ return null}
+async function bacaCadangan(teks){
+ let o;try{o=JSON.parse(teks)}catch(e){return{error:"File bukan cadangan yang valid (bukan JSON)."}}
+ if(!o||o.app!==NAMA_APP||!o.data||typeof o.data!=="object"||Array.isArray(o.data))return{error:"File ini bukan cadangan "+NAMA_APP+"."};
+ if(!(o.versi>=1))return{error:"Versi cadangan tidak dikenal."};
+ if(o.versi>1)return{error:"Cadangan dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi dulu."};
+ if(o.sidik!==await sidik(JSON.stringify(o.data)))return{error:"File rusak atau sudah diubah (sidik tidak cocok). Gunakan file cadangan yang asli."};
+ const d={};
+ for(const n of STORE_NAMES){const a=o.data[n]===undefined?[]:o.data[n];
+  if(!Array.isArray(a)||a.some(x=>!x||typeof x!=="object"||typeof x.id!=="string"||!x.id))return{error:"Data "+n+" dalam cadangan tidak valid."};
+  if(new Set(a.map(x=>x.id)).size!==a.length)return{error:"Data "+n+" dalam cadangan memiliki ID ganda."};d[n]=a}
+ if(!d.pengguna.length)return{error:"Cadangan tidak berisi akun pengguna."};
+ const r=periksaRelasi(d);if(r)return{error:"Data cadangan tidak konsisten: "+r+"."};
+ return{data:d,dibuat:o.dibuat||null,pengaturan:o.pengaturan||{}}}
+/*AKHIRCADANGAN*/
+const tgl=t=>t?new Date(t+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"-";
+const num=n=>Number(n).toLocaleString("id-ID");
+const pct=n=>n.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+async function hash(p,salt){const b=new TextEncoder().encode(salt+":"+p);
+ if(!crypto.subtle)throw new Error("Buka aplikasi lewat alamat https agar kata sandi bisa diamankan.");
+ const h=await crypto.subtle.digest("SHA-256",b);return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function field(n,l,t="text",v="",x=""){return`<label for="f_${n}">${l}</label><input id="f_${n}" name="${n}" type="${t}" value="${esc(v)}" ${x}>`}
+function sheet(title,body,onSubmit,okText="Simpan"){
+ const bg=document.createElement("div");bg.className="sheetbg";
+ bg.innerHTML=`<form class="sheet" novalidate><h3>${title}</h3>${body}<div class="err" role="alert"></div><div class="btns"><button type="button" class="btn sec" data-x>Batal</button><button class="btn">${okText}</button></div></form>`;
+ const close=()=>bg.remove();
+ bg.querySelector("[data-x]").onclick=close;
+ bg.onclick=e=>{if(e.target===bg)close()};
+ let busy=0;bg.querySelector("form").onsubmit=async e=>{e.preventDefault();if(busy)return;busy=1;const f=Object.fromEntries(new FormData(e.target));
+  try{await onSubmit(f);close()}catch(x){busy=0;bg.querySelector(".err").textContent=x.message}};
+ document.body.appendChild(bg);const i=bg.querySelector("input,select");i&&i.focus();
+}
+function konfirmasi(judul,teks,aksi,label="Ya, lanjut"){
+ sheet(judul,`<p class="mu" style="margin-top:6px">${teks}</p>`,aksi,label)}
+
+/* ===== Sesi & Autentikasi ===== */
+let user=null,farm=null;
+async function mulai(){
+ const sid=localStorage.getItem("bfc_sesi");
+ if(sid){user=await dbGet("pengguna",sid)||null;if(!user)localStorage.removeItem("bfc_sesi")}
+ if(user){farm=(await dbAll("peternakan"))[0]||null}
+ route();
+}
+async function viewAuth(){
+ const ada=(await dbAll("pengguna")).length>0,reg=!ada;
+ $("#app").innerHTML=`<div class="auth"><div class="logo"><img src="icon.svg" alt=""><h1>BRUNUXS FARM CONTROL</h1><p>Kelola peternakan ayam broiler Anda</p></div>
+ <form class="card" id="fa" novalidate><h2>${reg?"Buat akun pemilik":"Masuk"}</h2>
+ ${reg?field("nama","Nama pemilik","text","",'autocomplete="name"'):""}
+ ${field("username","Nama pengguna","text","",'autocomplete="username" autocapitalize="none"')}
+ ${field("sandi","Kata sandi"+(reg?" (minimal 6 karakter)":""),"password","",`autocomplete="${reg?"new":"current"}-password"`)}
+ ${reg?field("sandi2","Ulangi kata sandi","password","",'autocomplete="new-password"'):""}
+ <div class="err" role="alert"></div><div class="btns"><button class="btn">${reg?"Daftar dan masuk":"Masuk"}</button></div>
+ ${reg?'<p class="mu" style="margin-top:12px">Akun disimpan di HP ini saja. Data tidak dikirim ke server.</p>':""}</form></div>`;
+ $("#fa").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),er=$(".err");er.textContent="";
+  try{const un=(f.username||"").trim().toLowerCase();
+   if(!un||!f.sandi)throw new Error("Isi nama pengguna dan kata sandi.");
+   const us=await dbAll("pengguna");
+   if(reg){
+    if(!(f.nama||"").trim())throw new Error("Isi nama pemilik.");
+    if(f.sandi.length<6)throw new Error("Kata sandi minimal 6 karakter.");
+    if(f.sandi!==f.sandi2)throw new Error("Kata sandi tidak sama.");
+    const salt=uid(),u={id:uid(),nama:f.nama.trim(),username:un,salt,sandi:await hash(f.sandi,salt),dibuat:Date.now()};
+    await dbPut("pengguna",u);user=u;
+   }else{
+    const u=us.find(x=>x.username===un);
+    if(!u||u.sandi!==await hash(f.sandi,u.salt))throw new Error("Nama pengguna atau kata sandi salah.");
+    user=u;
+   }
+   localStorage.setItem("bfc_sesi",user.id);farm=(await dbAll("peternakan"))[0]||null;
+   location.hash="#/dashboard";route();
+  }catch(x){er.textContent=x.message}};
+}
+function keluar(){konfirmasi("Keluar dari akun?","Data tetap tersimpan di HP ini.",()=>{localStorage.removeItem("bfc_sesi");user=farm=null;location.hash="";route()},"Keluar")}
+
+/* ===== Profil peternakan ===== */
+function formProfil(wajib){
+ sheet(wajib?"Lengkapi profil peternakan":"Profil peternakan",
+  field("nama","Nama peternakan","text",farm?.nama||"",'placeholder="Contoh: Brunuxs Farm"')+
+  field("lokasi","Lokasi (desa / kecamatan)","text",farm?.lokasi||"")+
+  field("telepon","Nomor HP (boleh dikosongkan)","tel",farm?.telepon||"")+
+  `<label>Strain ayam</label><input value="Cobb" disabled>`,
+  async f=>{if(!(f.nama||"").trim())throw new Error("Nama peternakan wajib diisi.");
+   farm={...(farm||{}),id:farm?.id||uid(),nama:f.nama.trim(),lokasi:(f.lokasi||"").trim(),telepon:(f.telepon||"").trim(),strain:"Cobb",pemilikId:user.id};
+   await dbPut("peternakan",farm);toast("Profil disimpan");route()});
+}
+
+/* ===== Navigasi ===== */
+const IC={
+ dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ kandang:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>',
+ harian:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/>',
+ berat:'<path d="M5 20h14l-2-12H7z"/><path d="M12 8V5"/><circle cx="12" cy="13" r="2"/>',
+ lain:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const NAV=[["dashboard","Dashboard","dash"],["kandang","Kandang","kandang"],["harian","Harian","harian"],["berat","Berat","berat"],["lainnya","Lainnya","lain"]];
+const TITLES={dashboard:"Dashboard",kandang:"Kandang",harian:"Monitoring Harian",berat:"Berat Badan",pakan:"Pakan",keuangan:"Keuangan",laporan:"Laporan",lainnya:"Lainnya"};
+function shell(page,judul,isi,fab=""){
+ const grp=["pakan","keuangan","laporan","profil","peringatan","cadangan"].includes(page)?"lainnya":page;
+ $("#app").innerHTML=`<header class="top"><h1>${esc(farm?.nama||"BRUNUXS FARM CONTROL")}<small>${esc(judul)}</small></h1></header><main>${isi}</main>${fab}
+ <nav class="bar" aria-label="Menu utama">${NAV.map(([h,l,i])=>`<a href="#/${h}" class="${h===grp?"on":""}" ${h===grp?'aria-current="page"':""}><svg viewBox="0 0 24 24">${IC[i]}</svg>${l}</a>`).join("")}</nav>`;
+ scrollTo(0,0);
+}
+async function route(){
+ if(!user)return viewAuth();
+ const p=(location.hash.replace(/^#\/?/,"")||"dashboard").split("/"),pg=p[0];
+ if(!farm&&!window._tanyaProfil){window._tanyaProfil=1;await pageDash();formProfil(true);return}
+ const v={dashboard:pageDash,kandang:()=>p[1]?pageKandangDetail(p[1]):pageKandang(),harian:()=>p[1]?pageRiwayat(p[1]):pageHarian(),berat:()=>p[1]?pageBeratDetail(p[1]):pageBerat(),standar:()=>pageStandar(decodeURIComponent(p[1]||"Cobb")),pakan:()=>pagePakan(p[1]||"stok",p[2]),keuangan:()=>pageKeuangan(p[1]||"ringkasan"),laporan:()=>pageLaporan(p[1]),peringatan:pagePeringatan,cadangan:pageCadangan,lainnya:pageLainnya,profil:()=>{pageLainnya();formProfil()}};
+ await(v[pg]||pageDash)();
+}
+function soon(h,judul,desc){
+ shell(h,judul,`<div class="card empty"><div class="ic">🛠️</div><h2>Fitur ini dibangun di tahap berikutnya</h2><p class="mu">${desc}<br>Data akan tersimpan per kandang dan per siklus.</p></div>`)}
+function pageLainnya(){
+ shell("lainnya","Lainnya",`<div class="card menu"><a href="#/pakan"><span>Pakan</span><span class="mu">›</span></a><a href="#/keuangan"><span>Keuangan</span><span class="mu">›</span></a><a href="#/cadangan"><span>Cadangan & pemulihan</span><span class="mu">›</span></a><a href="#/peringatan"><span>Peringatan</span><span class="mu">›</span></a><a href="#/standar"><span>Standar Cobb</span><span class="mu">›</span></a><a href="#/laporan"><span>Laporan</span><span class="mu">›</span></a><a href="#/profil"><span>Profil peternakan</span><span class="mu">›</span></a></div>
+ <div class="card"><h2>Akun</h2><p class="mu">${esc(user.nama)} (${esc(user.username)})</p><div class="btns"><button class="btn dan" id="kel">Keluar</button></div></div>
+ <p class="mu" style="text-align:center">BRUNUXS FARM CONTROL · versi 0.6</p>`);
+ $("#kel").onclick=keluar}
+
+/* ===== Dashboard & kartu kandang ===== */
+async function muat(){
+ const [ks,ss,ms]=await Promise.all([dbAll("kandang"),dbAll("siklus"),dbAll("monitoring")]);
+ const rec=id=>ms.filter(m=>m.siklusId===id).sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+ return{ks:ks.sort((a,b)=>(b.aktif!==false)-(a.aktif!==false)||a.nama.localeCompare(b.nama)),ss,rec};
+}
+function kartu(k,ss,rec,extra=()=>""){
+ const mine=ss.filter(s=>s.kandangId===k.id).sort((a,b)=>b.tglMasuk.localeCompare(a.tglMasuk));
+ const a=mine.find(s=>s.status==="aktif"),on=k.aktif!==false;
+ const st=!on?["Nonaktif","off"]:a?["Berjalan",""]:["Kosong","off"];
+ let isi;
+ if(a){const h=hitung(a,rec(a.id),today());
+  isi=`<p class="mu" style="margin:4px 0 8px">${esc(a.nama)} · masuk ${tgl(a.tglMasuk)}</p><div class="mini"><div><b>${h.umur}</b><span>Umur (hari)</span></div><div><b>${num(h.hidup)}</b><span>Ayam hidup</span></div><div><b>${pct(h.mortalitas)}</b><span>Mortalitas</span></div></div><p class="mu" style="font-size:12.5px;margin-top:8px">Afkir ${pct(h.afkirPct)} · mati ${num(h.mati)} · afkir ${num(h.afkir)} · DOC ${num(a.jumlahDoc)}</p>`}
+ else isi=`<p class="mu" style="margin-top:4px">${!on?"Kandang dinonaktifkan":mine.length?"Siklus terakhir selesai "+tgl(mine[0].tglSelesai):"Belum ada siklus"} · kapasitas ${num(k.kapasitas)} ekor</p>`;
+ return`<div class="card"><a href="#/kandang/${k.id}" style="display:block;text-decoration:none;color:inherit"><div class="row"><b>${esc(k.nama)}</b><span class="tag ${st[1]}">${st[0]}</span></div>${isi}</a>${extra(a)}</div>`}
+async function pageDash(){
+ const {ks,ss,rec}=await muat(),ak=ss.filter(s=>s.status==="aktif");
+ const hidup=ak.reduce((t,s)=>t+hitung(s,rec(s.id),today()).hidup,0);
+ let h=`<div class="grid"><div class="stat"><b>${ks.filter(k=>k.aktif!==false).length}</b><span>Kandang aktif</span></div><div class="stat"><b>${ak.length}</b><span>Siklus berjalan</span></div><div class="stat"><b>${num(hidup)}</b><span>Ayam hidup (siklus berjalan)</span></div><div class="stat"><b>${ss.length-ak.length}</b><span>Siklus selesai</span></div></div>`;
+ if(!ks.length)h+=`<div class="card empty"><div class="ic">🐔</div><h2>Mulai dengan menambah kandang</h2><p class="mu">Tambahkan kandang Anda, lalu mulai siklus pemeliharaan.</p><div class="btns"><a class="btn" href="#/kandang">Ke menu Kandang</a></div></div>`;
+ else h+=`<h2 style="font-size:15px;margin:4px 2px 8px">Status kandang</h2>`+ks.map(k=>kartu(k,ss,rec)).join("");
+ shell("dashboard","Dashboard",await peringatanRingkas()+await pengingatHtml()+await pengingatCadangan()+h)}
+
+/* ===== Kandang ===== */
+async function pageKandang(){
+ const {ks,ss,rec}=await muat();
+ const h=ks.length?ks.map(k=>kartu(k,ss,rec)).join(""):`<div class="card empty"><div class="ic">🏠</div><h2>Belum ada kandang</h2><p class="mu">Ketuk tombol Tambah kandang di bawah. Anda bisa mengelola 2–5 kandang aktif.</p></div>`;
+ shell("kandang","Kandang",h,`<button class="btn fab" id="add">+ Tambah kandang</button>`);
+ $("#add").onclick=()=>formKandang();
+}
+function formKandang(k){
+ sheet(k?"Ubah kandang":"Tambah kandang",field("nama","Nama kandang","text",k?.nama||"",'placeholder="Contoh: Kandang A"')+field("kapasitas","Kapasitas (ekor)","number",k?.kapasitas||"",'inputmode="numeric" min="1" max="999"'),
+ async f=>{const n=(f.nama||"").trim(),c=parseInt(f.kapasitas);
+  if(!n)throw new Error("Nama kandang wajib diisi.");
+  if(!(c>0))throw new Error("Isi kapasitas dengan angka lebih dari 0.");
+  const ks=await dbAll("kandang");
+  if(ks.some(x=>x.id!==k?.id&&x.nama.toLowerCase()===n.toLowerCase()))throw new Error("Nama kandang sudah dipakai.");
+  if(!k&&ks.filter(x=>x.aktif!==false).length>=5)throw new Error("Maksimal 5 kandang aktif. Nonaktifkan kandang yang tidak dipakai.");
+  await dbPut("kandang",{...(k||{}),id:k?.id||uid(),nama:n,kapasitas:c,aktif:k?k.aktif!==false:true,dibuat:k?.dibuat||Date.now()});
+  toast("Kandang disimpan");route()});
+}
+async function pageKandangDetail(id){
+ const k=await dbGet("kandang",id);if(!k){location.hash="#/kandang";return}
+ const {ss:all,rec}=await muat(),ss=all.filter(s=>s.kandangId===id).sort((a,b)=>b.tglMasuk.localeCompare(a.tglMasuk));
+ const a=ss.find(s=>s.status==="aktif"),on=k.aktif!==false;
+ let h=`<p style="margin-bottom:10px"><a href="#/kandang" style="color:var(--g6)">‹ Semua kandang</a></p><div class="card"><div class="row"><div><b style="font-size:18px">${esc(k.nama)}</b><p class="mu">Kapasitas ${num(k.kapasitas)} ekor</p></div><span class="tag ${on&&a?"":"off"}">${!on?"Nonaktif":a?"Berjalan":"Kosong"}</span></div>
+ <div class="btns"><button class="btn sec sm" id="ub">Ubah</button><button class="btn sec sm" id="tg">${on?"Nonaktifkan":"Aktifkan"}</button><button class="btn dan sm" id="hp">Hapus</button></div></div>
+ <h2 style="font-size:15px;margin:4px 2px 8px">Siklus pemeliharaan</h2>`;
+ if(!ss.length)h+=`<div class="card empty"><p class="mu">Belum ada siklus di kandang ini.</p></div>`;
+ ss.forEach(s=>{const x=hitung(s,rec(s.id),today()),ak=s.status==="aktif";
+  h+=`<div class="card"><div class="row"><b>${esc(s.nama)}</b><span class="tag ${ak?"":"off"}">${ak?"Berjalan":"Selesai"}</span></div>
+  <p class="mu">Masuk ${tgl(s.tglMasuk)} · DOC ${num(s.jumlahDoc)} ekor ${esc(s.strain)}${ak?"":" · selesai "+tgl(s.tglSelesai)}</p>
+  <p class="mu" style="margin-top:4px">Umur ${x.umur} hari · hidup ${num(x.hidup)} · mortalitas ${pct(x.mortalitas)} · afkir ${pct(x.afkirPct)}</p>
+  ${s.catatan?`<p class="mu" style="margin-top:4px">${esc(s.catatan)}</p>`:""}
+  <div class="btns"><a class="btn sec sm" href="#/harian/${s.id}">Riwayat harian</a>${ak?`<button class="btn sm" data-cat="${s.id}">Catat harian</button><button class="btn sec sm" data-tutup="${s.id}">Selesaikan</button>`:""}</div></div>`});
+ shell("kandang",k.nama,h,on&&!a?`<button class="btn fab" id="mulai">+ Mulai siklus baru</button>`:"");
+ $("#ub").onclick=()=>formKandang(k);
+ $("#tg").onclick=async()=>{
+  if(on&&a)return sheet("Belum bisa dinonaktifkan",`<p class="mu" style="margin-top:6px">Kandang ini masih punya siklus berjalan. Selesaikan siklusnya dulu.</p>`,async()=>{},"Mengerti");
+  if(!on&&(await dbAll("kandang")).filter(x=>x.aktif!==false).length>=5)return sheet("Belum bisa diaktifkan",`<p class="mu" style="margin-top:6px">Sudah ada 5 kandang aktif.</p>`,async()=>{},"Mengerti");
+  konfirmasi(on?"Nonaktifkan kandang?":"Aktifkan kandang?",on?"Kandang tidak bisa dipakai untuk siklus baru. Riwayat tetap tersimpan.":"Kandang bisa dipakai lagi untuk siklus baru.",async()=>{await dbPut("kandang",{...k,aktif:!on});route()},on?"Nonaktifkan":"Aktifkan")};
+ $("#hp").onclick=()=>{ if(ss.length)return sheet("Kandang tidak bisa dihapus",`<p class="mu" style="margin-top:6px">Kandang ini punya ${ss.length} siklus. Data dijaga agar tidak hilang. Gunakan Nonaktifkan jika tidak dipakai lagi.</p>`,async()=>{},"Mengerti");
+  konfirmasi("Hapus kandang?",`Kandang ${esc(k.nama)} akan dihapus.`,async()=>{await dbDel("kandang",id);location.hash="#/kandang"},"Hapus")};
+ if(on&&!a)$("#mulai").onclick=()=>formSiklus(k,ss.length+1);
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>formHarian(ss.find(x=>x.id===b.dataset.cat),today(),null));
+ document.querySelectorAll("[data-tutup]").forEach(b=>b.onclick=()=>{const s=ss.find(x=>x.id===b.dataset.tutup);
+  sheet("Selesaikan "+esc(s.nama),field("tglSelesai","Tanggal selesai / panen","date",today(),`min="${s.tglMasuk}" max="${today()}"`),async f=>{
+   if(!f.tglSelesai||f.tglSelesai<s.tglMasuk)throw new Error("Tanggal selesai tidak boleh sebelum tanggal masuk.");
+   if(f.tglSelesai>today())throw new Error("Tanggal selesai tidak boleh di masa depan.");
+   const last=(await dbAll("monitoring")).filter(m=>m.siklusId===s.id).map(m=>m.tanggal).sort().pop();
+   if(last&&f.tglSelesai<last)throw new Error("Tanggal selesai tidak boleh sebelum catatan harian terakhir ("+tgl(last)+").");
+   await dbPut("siklus",{...s,status:"selesai",tglSelesai:f.tglSelesai});toast("Siklus selesai");route()},"Selesaikan")});
+}
+function formSiklus(k,no){
+ sheet("Mulai siklus baru · "+esc(k.nama),field("tglMasuk","Tanggal ayam masuk (DOC)","date",today(),`max="${today()}"`)+field("jumlahDoc","Jumlah DOC awal (ekor)","number","",`inputmode="numeric" min="1" max="${k.kapasitas}" placeholder="Maksimal ${k.kapasitas}"`)+`<label for="f_strain">Strain</label><select id="f_strain" name="strain"><option>Cobb</option><option>Cobb 500</option><option>Cobb 700</option></select>`+`<label for="f_catatan">Catatan (boleh kosong)</label><textarea id="f_catatan" name="catatan" rows="2"></textarea>`,
+ async f=>{const j=Number(f.jumlahDoc);
+  if(!f.tglMasuk)throw new Error("Isi tanggal ayam masuk.");
+  if(f.tglMasuk>today())throw new Error("Tanggal masuk tidak boleh di masa depan.");
+  if(!Number.isInteger(j)||j<=0)throw new Error("Isi jumlah DOC dengan bilangan bulat lebih dari 0.");
+  if(j>k.kapasitas)throw new Error("Jumlah melebihi kapasitas kandang ("+num(k.kapasitas)+").");
+  if((await dbGet("kandang",k.id)).aktif===false)throw new Error("Kandang ini nonaktif.");
+  const sk=(await dbAll("siklus")).filter(s=>s.kandangId===k.id);
+  if(sk.some(s=>s.status==="aktif"))throw new Error("Kandang ini masih punya siklus berjalan.");
+  const akhir=sk.map(s=>s.tglSelesai).filter(Boolean).sort().pop();
+  if(akhir&&f.tglMasuk<akhir)throw new Error("Tanggal masuk tidak boleh sebelum siklus sebelumnya selesai ("+tgl(akhir)+").");
+  await dbPut("siklus",{id:uid(),kandangId:k.id,nama:"Siklus ke-"+no,strain:["Cobb","Cobb 500","Cobb 700"].includes(f.strain)?f.strain:"Cobb",tglMasuk:f.tglMasuk,jumlahDoc:j,catatan:(f.catatan||"").trim(),status:"aktif",tglSelesai:null,dibuat:Date.now()});
+  toast("Siklus dimulai");route()},"Mulai siklus");
+}
+
+/* ===== Monitoring harian ===== */
+async function pageHarian(){
+ const {ks,ss,rec}=await muat(),hs=today(),ada=ss.some(s=>s.status==="aktif");
+ let h=ada?"":`<div class="card empty"><div class="ic">📋</div><h2>Belum ada siklus berjalan</h2><p class="mu">Mulai siklus di menu Kandang, lalu catat ayam mati dan afkir di sini setiap hari.</p></div>`;
+ h+=ks.filter(k=>ss.some(s=>s.kandangId===k.id&&s.status==="aktif")).map(k=>kartu(k,ss,rec,a=>{const sdh=rec(a.id).some(r=>r.tanggal===hs);
+  return`<div class="btns"><button class="btn sm" data-cat="${a.id}">${sdh?"Koreksi hari ini":"Catat hari ini"}</button><a class="btn sec sm" href="#/harian/${a.id}">Riwayat</a></div>`})).join("");
+ shell("harian","Monitoring Harian",h);
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{const s=ss.find(x=>x.id===b.dataset.cat);formHarian(s,hs,rec(s.id).find(r=>r.tanggal===hs)||null)});
+}
+function formHarian(s,tanggal,ada){
+ const kor=!!ada,hs=today();
+ sheet(kor?"Koreksi data "+tgl(tanggal):"Catat harian · "+esc(s.nama),
+  (kor?"":field("tanggal","Tanggal","date",tanggal,`min="${s.tglMasuk}" max="${hs}"`))+
+  field("mati","Ayam mati (ekor)","number",ada?.mati??"",'inputmode="numeric" min="0" step="1" placeholder="0"')+
+  field("afkir","Ayam afkir (ekor)","number",ada?.afkir??"",'inputmode="numeric" min="0" step="1" placeholder="0"')+
+  (kor?field("alasan","Alasan koreksi","text","",'placeholder="Contoh: salah hitung"'):field("catatan","Catatan (boleh kosong)","text","")),
+ async f=>{
+  const tg=kor?ada.tanggal:f.tanggal,cur=await dbGet("siklus",s.id);
+  if(!cur||cur.status!=="aktif")throw new Error("Siklus ini sudah selesai. Data tidak bisa diubah.");
+  const rs=(await dbAll("monitoring")).filter(m=>m.siklusId===s.id),dup=rs.find(m=>m.tanggal===tg);
+  if(!kor&&dup)throw new Error("Tanggal "+tgl(tg)+" sudah dicatat. Buka Riwayat lalu ketuk tanggalnya untuk koreksi.");
+  const e=validasiHarian({doc:cur.jumlahDoc,tglMasuk:cur.tglMasuk,tglSelesai:cur.tglSelesai,hariIni:hs,tanggal:tg,mati:f.mati,afkir:f.afkir,lain:rs.filter(m=>m.tanggal!==tg)});
+  if(e)throw new Error(e);
+  const m=Number(f.mati),a=Number(f.afkir);
+  if(kor){
+   if(!dup)throw new Error("Catatan tidak ditemukan.");
+   if(!(f.alasan||"").trim())throw new Error("Isi alasan koreksi.");
+   if(dup.mati===m&&dup.afkir===a)throw new Error("Angkanya sama dengan catatan sebelumnya.");
+   await dbPut("monitoring",{...dup,mati:m,afkir:a,koreksi:[...(dup.koreksi||[]),{waktu:Date.now(),matiLama:dup.mati,afkirLama:dup.afkir,matiBaru:m,afkirBaru:a,alasan:f.alasan.trim()}]});
+  }else await dbPut("monitoring",{id:s.id+"_"+tg,kandangId:s.kandangId,siklusId:s.id,tanggal:tg,mati:m,afkir:a,catatan:(f.catatan||"").trim(),dibuat:Date.now(),koreksi:[]});
+  toast(kor?"Koreksi tersimpan":"Catatan tersimpan");route()},kor?"Simpan koreksi":"Simpan");
+}
+async function pageRiwayat(sid){
+ const s=await dbGet("siklus",sid);if(!s){location.hash="#/harian";return}
+ const k=await dbGet("kandang",s.kandangId),rs=(await dbAll("monitoring")).filter(m=>m.siklusId===sid).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)),x=hitung(s,rs,today()),ak=s.status==="aktif";
+ let cm=0,ca=0;const rows=rs.map(r=>{cm+=r.mati;ca+=r.afkir;return{...r,hidup:s.jumlahDoc-cm-ca}}).reverse();
+ let h=`<p style="margin-bottom:10px"><a href="#/harian" style="color:var(--g6)">‹ Monitoring harian</a></p><div class="card"><div class="row"><b>${esc(k?.nama||"")} · ${esc(s.nama)}</b><span class="tag ${ak?"":"off"}">${ak?"Berjalan":"Selesai"}</span></div>
+ <div class="mini" style="margin-top:10px"><div><b>${x.umur}</b><span>Umur (hari)</span></div><div><b>${num(x.hidup)}</b><span>Ayam hidup</span></div><div><b>${pct(x.mortalitas)}</b><span>Mortalitas</span></div></div>
+ <p class="mu" style="font-size:12.5px;margin-top:8px">DOC ${num(s.jumlahDoc)} · mati ${num(x.mati)} · afkir ${num(x.afkir)} (${pct(x.afkirPct)})</p></div>
+ <h2 style="font-size:15px;margin:4px 2px 8px">Riwayat pencatatan</h2>`;
+ if(!rows.length)h+=`<div class="card empty"><p class="mu">Belum ada catatan harian.</p></div>`;
+ rows.forEach(r=>{h+=`<${ak?`button class="card rw" data-t="${r.tanggal}"`:'div class="card rw"'}><div class="row"><b>${tgl(r.tanggal)}</b><span class="mu">Umur ${umurHari(s.tglMasuk,r.tanggal)} hari</span></div><p class="mu">Mati ${num(r.mati)} · afkir ${num(r.afkir)} · hidup ${num(r.hidup)}${r.catatan?" · "+esc(r.catatan):""}</p>
+ ${(r.koreksi||[]).map(c=>`<p class="kor">Dikoreksi ${new Date(c.waktu).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}: mati ${c.matiLama}→${c.matiBaru}, afkir ${c.afkirLama}→${c.afkirBaru} (${esc(c.alasan)})</p>`).join("")}</${ak?"button":"div"}>`});
+ shell("harian",(k?.nama||"")+" · riwayat",h,ak?`<button class="btn fab" id="cat">+ Catat harian</button>`:"");
+ if(ak){$("#cat").onclick=()=>formHarian(s,today(),null);
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>formHarian(s,b.dataset.t,rs.find(r=>r.tanggal===b.dataset.t)))}
+}
+
+/* ===== Berat badan & standar Cobb ===== */
+const STRAINS=["Cobb","Cobb 500","Cobb 700"];
+const fg=n=>Math.round(n).toLocaleString("id-ID")+" g";
+const kgf=n=>(Math.round(n*100)/100).toLocaleString("id-ID")+" kg";
+const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+const sel=(n,l,o)=>`<label for="f_${n}">${l}</label><select id="f_${n}" name="${n}">${o.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select>`;
+const tagH=(c,t)=>`<${c} `;
+async function muatBerat(){
+ const [b,st]=await Promise.all([dbAll("beratBadan"),dbAll("standarCobb")]);
+ const o=(a,k)=>a.sort((p,q)=>String(p[k]).localeCompare(String(q[k])));
+ return{bs:id=>o(b.filter(x=>x.siklusId===id&&!x.batal),"tanggal"),semua:id=>o(b.filter(x=>x.siklusId===id),"tanggal"),std:sg=>st.filter(x=>x.strain===sg).sort((p,q)=>p.umur-q.umur)}}
+function barisBerat(s,r,std){const rt=rata(r.totalKg,r.jumlah),u=umurHari(s.tglMasuk,r.tanggal),t=targetBerat(std,u),a=analisaBerat(rt,t&&t.nilai);return{umur:u,rata:rt,target:t,selisih:a?a.selisih:null,persen:a?a.persen:null}}
+function batalkan(store,r,ket,cek,bebas){
+ sheet("Batalkan "+esc(ket),field("alasan","Alasan pembatalan","text","",'placeholder="Contoh: salah input"')+`<p class="mu" style="margin-top:8px">Catatan tidak dihapus, hanya ditandai batal dan tidak dihitung.</p>`,async f=>{
+  if(!(f.alasan||"").trim())throw new Error("Isi alasan pembatalan.");
+  const cur=await dbGet("siklus",r.siklusId);if(!bebas&&cur.status!=="aktif")throw new Error("Siklus sudah selesai. Data terkunci.");
+  if(cek){const e=await cek();if(e)throw new Error(e)}
+  await dbPut(store,{...r,batal:true,alasanBatal:f.alasan.trim(),tglBatal:Date.now()});toast("Dibatalkan");route()},"Batalkan")}
+function grafik(akt,std){
+ const mx=Math.max(7,...akt.map(p=>p.umur))+3,tg=std.filter(r=>r.umur<=mx),my=Math.max(100,...akt.map(p=>p.rata),...tg.map(r=>r.berat))*1.08,W=320,H=200,L=40,B=26,X=u=>L+u/mx*(W-L-10),Y=v=>H-B-v/my*(H-B-10);
+ const ln=a=>a.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+ let g="";for(let i=0;i<=4;i++){const v=my*i/4;g+=`<line x1="${L}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${L-4}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="var(--mu)">${Math.round(v)}</text>`}
+ for(let u=0;u<=mx;u+=7)g+=`<text x="${X(u)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--mu)">${u}</text>`;
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;margin-top:10px" role="img" aria-label="Grafik berat aktual dan target">${g}
+ ${tg.length>1?`<path d="${ln(tg.map(r=>[r.umur,r.berat]))}" fill="none" stroke="var(--mu)" stroke-width="2" stroke-dasharray="5 4"/>`:""}
+ ${akt.length?`<path d="${ln(akt.map(p=>[p.umur,p.rata]))}" fill="none" stroke="var(--g6)" stroke-width="2.5"/>`+akt.map(p=>`<circle cx="${X(p.umur)}" cy="${Y(p.rata)}" r="3.5" fill="var(--g6)"/>`).join(""):""}</svg>
+ <p class="mu" style="font-size:12.5px"><b style="color:var(--g6)">━</b> Aktual (g) &nbsp; <b>╌</b> Target Cobb (g) · sumbu bawah: umur (hari)${akt.length?"":" · belum ada sampling"}</p>`}
+async function pageBerat(){
+ const {ks,ss}=await muat(),B=await muatBerat(),ak=ss.filter(s=>s.status==="aktif");
+ let h=ak.length?"":`<div class="card empty"><div class="ic">⚖️</div><h2>Belum ada siklus berjalan</h2><p class="mu">Mulai siklus di menu Kandang, lalu timbang sampel ayam di sini.</p></div>`;
+ ak.forEach(s=>{const k=ks.find(x=>x.id===s.kandangId),std=B.std(s.strain),bs=B.bs(s.id),l=bs[bs.length-1];let isi=`<p class="mu" style="margin-top:6px">Belum ada sampling.</p>`;
+  if(l){const r=barisBerat(s,l,std);isi=`<div class="mini" style="margin-top:8px"><div><b>${fg(r.rata)}</b><span>Rata-rata</span></div><div><b>${r.target?fg(r.target.nilai):"-"}</b><span>Target</span></div><div><b>${r.persen==null?"-":pct(r.persen)}</b><span>Pencapaian</span></div></div><p class="mu" style="font-size:12.5px;margin-top:6px">Sampling ${tgl(l.tanggal)} · umur ${r.umur} hari${r.selisih==null?" · standar belum diisi":" · selisih "+(r.selisih>=0?"+":"")+Math.round(r.selisih)+" g"}</p>`}
+  h+=`<div class="card"><div class="row"><b>${esc(k?.nama)} · ${esc(s.nama)}</b><span class="tag">${esc(s.strain)}</span></div>${isi}<div class="btns"><button class="btn sm" data-w="${s.id}">Timbang sampel</button><a class="btn sec sm" href="#/berat/${s.id}">Grafik & riwayat</a></div></div>`});
+ h+=`<a class="btn sec" href="#/standar">Standar Cobb</a>`;
+ shell("berat","Berat Badan",h);
+ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>formBerat(ss.find(x=>x.id===b.dataset.w)));
+}
+async function formBerat(s){
+ const std=(await muatBerat()).std(s.strain);
+ sheet("Timbang sampel · "+esc(s.nama),field("tanggal","Tanggal sampling","date",today(),`min="${s.tglMasuk}" max="${today()}"`)+field("jumlah","Jumlah ayam ditimbang (ekor)","number","",'inputmode="numeric" min="1" step="1"')+field("totalKg","Total berat sampel (kg)","number","",'inputmode="decimal" step="0.001" min="0"')+`<div class="card" id="pv" style="margin:12px 0 0;background:var(--g1)"></div>`,async f=>{
+  const cur=await dbGet("siklus",s.id);if(cur.status!=="aktif")throw new Error("Siklus sudah selesai. Data terkunci.");
+  if((await muatBerat()).bs(s.id).some(x=>x.tanggal===f.tanggal))throw new Error("Tanggal "+tgl(f.tanggal)+" sudah ada sampling. Batalkan yang lama di Riwayat jika salah.");
+  const hid=hitung(cur,(await dbAll("monitoring")).filter(m=>m.siklusId===s.id),today()).hidup;
+  const e=validasiBerat({...f,tglMasuk:cur.tglMasuk,hariIni:today(),hidup:hid});if(e)throw new Error(e);
+  await dbPut("beratBadan",{id:uid(),kandangId:s.kandangId,siklusId:s.id,tanggal:f.tanggal,jumlah:Number(f.jumlah),totalKg:Number(f.totalKg),batal:false,dibuat:Date.now()});toast("Sampling tersimpan");route()});
+ const sh=document.querySelector(".sheet"),q=i=>sh.querySelector("#f_"+i),upd=()=>{const n=+q("jumlah").value,kg=+q("totalKg").value,t=q("tanggal").value,u=t?umurHari(s.tglMasuk,t):0;let x=`Umur saat sampling: <b>${u} hari</b>`;
+  if(n>0&&kg>0){const rt=rata(kg,n),tg=targetBerat(std,u),a=analisaBerat(rt,tg&&tg.nilai);x+=`<br>Rata-rata: <b>${fg(rt)}</b>`+(a?`<br>Target: ${fg(tg.nilai)} · selisih ${a.selisih>=0?"+":""}${Math.round(a.selisih)} g · ${pct(a.persen)}`:"<br>Target: standar belum diisi")}
+  sh.querySelector("#pv").innerHTML=x};sh.oninput=upd;upd();
+}
+async function pageBeratDetail(sid){
+ const s=await dbGet("siklus",sid);if(!s){location.hash="#/berat";return}
+ const k=await dbGet("kandang",s.kandangId),B=await muatBerat(),std=B.std(s.strain),all=B.semua(sid),ak=s.status==="aktif",ok=all.filter(r=>!r.batal).map(r=>barisBerat(s,r,std));
+ let h=`<p style="margin-bottom:10px"><a href="#/berat" style="color:var(--g6)">‹ Berat badan</a></p><div class="card"><b>${esc(k?.nama)} · ${esc(s.nama)}</b><p class="mu">Strain ${esc(s.strain)} · standar ${std.length?std.length+" baris":"belum diisi"}</p>${std.length?"":`<a class="btn sec sm" href="#/standar/${encodeURIComponent(s.strain)}" style="margin-top:8px">Isi standar ${esc(s.strain)}</a>`}${grafik(ok,std)}</div><h2 style="font-size:15px;margin:4px 2px 8px">Riwayat sampling</h2>`;
+ if(!all.length)h+=`<div class="card empty"><p class="mu">Belum ada sampling.</p></div>`;
+ h+=all.slice().reverse().map(r=>{const x=barisBerat(s,r,std);
+  const b=`<div class="row"><b>${tgl(r.tanggal)}</b><span class="mu">Umur ${x.umur} hari</span></div><p class="mu">${num(r.jumlah)} ekor · ${kgf(r.totalKg)} · rata-rata <b>${fg(x.rata)}</b></p><p class="mu">${x.target?`Target ${fg(x.target.nilai)}${x.target.interpolasi?" (interpolasi)":""} · selisih ${x.selisih>=0?"+":""}${Math.round(x.selisih)} g · ${pct(x.persen)}`:"Target: standar belum ada untuk umur ini"}</p>`;
+  return r.batal?`<div class="card rw bt">${b}<p class="kor">Dibatalkan: ${esc(r.alasanBatal)}</p></div>`:ak?`<button class="card rw" data-b="${r.id}">${b}</button>`:`<div class="card rw">${b}</div>`}).join("");
+ shell("berat",(k?.nama||"")+" · berat",h,ak?`<button class="btn fab" id="tm">+ Timbang sampel</button>`:"");
+ if(ak){$("#tm").onclick=()=>formBerat(s);document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const r=all.find(x=>x.id===b.dataset.b);batalkan("beratBadan",r,"sampling "+tgl(r.tanggal))})}
+}
+async function pageStandar(sg){
+ if(!STRAINS.includes(sg))sg="Cobb";
+ const rows=(await dbAll("standarCobb")).filter(x=>x.strain===sg).sort((a,b)=>a.umur-b.umur);
+ let h=`<div class="tabs">${STRAINS.map(x=>`<a href="#/standar/${encodeURIComponent(x)}" class="${x===sg?"on":""}">${x}</a>`).join("")}</div><div class="card"><h2>Standar berat badan ${esc(sg)}</h2><p class="mu">Aplikasi tidak membawa angka standar. Salin dari dokumen performa resmi Cobb untuk strain dan jenis kelamin yang Anda pakai. Satuan: umur (hari) dan berat (gram).</p>${rows.length?`<p class="mu" style="margin-top:6px">Sumber: ${esc(rows[0].sumber||"belum dicatat")} · ${rows.length} baris</p>`:""}
+ <div class="btns"><button class="btn sm" id="im">Impor (tempel)</button><button class="btn sec sm" id="ba">Tambah / ubah baris</button>${rows.length?`<button class="btn dan sm" id="hs">Hapus semua</button>`:""}</div></div>`;
+ h+=rows.length?`<div class="card"><table class="tb"><tr><th>Umur (hari)</th><th>Berat (g)</th></tr>${rows.map(r=>`<tr data-u="${r.umur}" style="cursor:pointer"><td>${r.umur}</td><td>${num(r.berat)}</td></tr>`).join("")}</table><p class="mu" style="font-size:12.5px;margin-top:8px">Ketuk baris untuk mengubah.</p></div>`:`<div class="card empty"><p class="mu">Belum ada data standar untuk ${esc(sg)}.</p></div>`;
+ shell("berat","Standar "+sg,h);
+ const sumber=rows[0]?.sumber||"";
+ $("#im").onclick=()=>sheet("Impor standar "+esc(sg),field("sumber","Sumber dokumen","text",sumber,'placeholder="Nama dokumen / edisi"')+`<label for="f_data">Tempel data (satu baris: umur, berat gram)</label><textarea id="f_data" name="data" rows="7" placeholder="0, 42&#10;7, 190"></textarea><p class="mu" style="margin-top:6px">Pemisah koma, titik koma, atau tab. Umur yang sama akan ditimpa.</p>`,async f=>{
+  const r=parseStandar(f.data||"");if(r.error)throw new Error(r.error);
+  for(const x of r.rows)await dbPut("standarCobb",{id:sg+"|"+x.umur,strain:sg,umur:x.umur,berat:x.berat,sumber:(f.sumber||"").trim()});toast(r.rows.length+" baris diimpor");route()},"Impor");
+ $("#ba").onclick=()=>formBarisStandar(sg,null,sumber);
+ document.querySelectorAll("[data-u]").forEach(t=>t.onclick=()=>formBarisStandar(sg,rows.find(r=>r.umur===+t.dataset.u),sumber));
+ if($("#hs"))$("#hs").onclick=()=>konfirmasi("Hapus semua standar "+esc(sg)+"?","Data sampling tidak ikut terhapus, tetapi target tidak akan tampil.",async()=>{for(const r of rows)await dbDel("standarCobb",r.id);route()},"Hapus");
+}
+function formBarisStandar(sg,r,sumber){
+ sheet(r?"Ubah baris umur "+r.umur:"Tambah / ubah baris",(r?"":field("umur","Umur (hari)","number","",'inputmode="numeric" min="0" step="1"'))+field("berat","Berat standar (gram)","number",r?.berat??"",'inputmode="decimal" min="0"')+field("sumber","Sumber dokumen","text",r?.sumber||sumber),async f=>{
+  const u=r?r.umur:Number(f.umur),b=Number(f.berat);
+  if(f.berat===""||!Number.isInteger(u)||u<0||!(b>0)||(!r&&f.umur===""))throw new Error("Isi umur (bilangan bulat) dan berat lebih dari 0.");
+  await dbPut("standarCobb",{id:sg+"|"+u,strain:sg,umur:u,berat:b,sumber:(f.sumber||"").trim()});toast("Tersimpan");route()})}
+
+/* ===== Pakan ===== */
+async function muatPakan(){
+ const [j,be,pk,jd,ms,ss,ks]=await Promise.all([dbAll("jenisPakan"),dbAll("pembelianPakan"),dbAll("pakan"),dbAll("jadwalPakan"),dbAll("monitoring"),dbAll("siklus"),dbAll("kandang")]);
+ return{j:j.sort((a,b)=>a.nama.localeCompare(b.nama)),be,pk,jd,ms,ss,ks,stok:x=>stokJenis(x,be,pk),nama:id=>(j.find(x=>x.id===id)||{}).nama||"?",
+  nm:id=>{const s=ss.find(x=>x.id===id),k=ks.find(x=>x.id===(s&&s.kandangId));return(k?k.nama:"?")+" · "+(s?s.nama:"?")}}}
+const aktifOpt=P=>P.ss.filter(s=>s.status==="aktif").map(s=>[s.id,P.nm(s.id)]);
+function tanpaSiklus(){sheet("Belum ada siklus berjalan",`<p class="mu" style="margin-top:6px">Mulai siklus di menu Kandang dulu. Semua transaksi pakan terhubung ke siklus.</p>`,async()=>{},"Mengerti")}
+async function pagePakan(tab,arg){
+ if(tab==="harian")return pagePakanHarian(arg);
+ const P=await muatPakan(),hs=today(),ak=P.ss.filter(s=>s.status==="aktif");
+ let h=`<div class="tabs">${[["stok","Stok"],["pakai","Pemakaian"],["jadwal","Jadwal"],["riwayat","Riwayat"]].map(([t,l])=>`<a href="#/pakan/${t}" class="${t===tab?"on":""}">${l}</a>`).join("")}</div>`,fab="",after=()=>{};
+ if(tab==="pakai"){
+  if(!ak.length)h+=`<div class="card empty"><div class="ic">🌾</div><h2>Belum ada siklus berjalan</h2><p class="mu">Mulai siklus di menu Kandang untuk mencatat pakan.</p></div>`;
+  const stokTot=P.j.reduce((t,j)=>t+P.stok(j),0);
+  ak.forEach(s=>{const rs=P.ms.filter(m=>m.siklusId===s.id),hx=hitung(s,rs,hs),pk=P.pk.filter(p=>p.siklusId===s.id),hr=konsumsiHarian(s,rs,pk),dib=pk.filter(p=>!p.batal).reduce((t,p)=>t+p.diberi,0),kon=hr.reduce((t,x)=>t+x.konsumsi,0),pe=hr.reduce((t,x)=>t+x.perEkorG,0),est=estimasiKebutuhan(hr,hx.hidup,7),hi=hr.find(x=>x.tanggal===hs);
+   h+=`<div class="card"><div class="row"><b>${esc(P.nm(s.id))}</b><span class="mu">Umur ${hx.umur} hari</span></div><div class="mini" style="margin-top:8px"><div><b>${kgf(dib)}</b><span>Diberikan (kum.)</span></div><div><b>${kgf(kon)}</b><span>Estimasi termakan</span></div><div><b>${kgf(stokTot)}</b><span>Stok gudang</span></div></div>
+   <p class="mu" style="font-size:13px;margin-top:8px">Hari ini: ${hi?kgf(hi.diberi)+" diberikan · "+Math.round(hi.perEkorG)+" g/ekor":"belum dicatat"}<br>Kumulatif per ekor hidup: ${Math.round(pe)} g · ayam hidup ${num(hx.hidup)}<br>${est?`Kebutuhan estimasi 7 hari: ${kgf(est.kg)} (rata-rata ${Math.round(est.perEkorG)} g/ekor/hari, 3 hari terakhir)${est.kg>0?" · stok cukup ±"+Math.floor(stokTot/(est.kg/7))+" hari":""}`:"Estimasi kebutuhan muncul setelah ada catatan pakan."}</p>
+   <div class="btns"><button class="btn sm" data-p="${s.id}">Catat pakan</button><a class="btn sec sm" href="#/pakan/harian/${s.id}">Rincian harian</a></div></div>`});
+  h+=`<p class="mu" style="font-size:12.5px">Diberikan = pakan keluar dari stok. Estimasi termakan = diberikan dikurangi sisa yang tidak termakan.</p>`;
+  after=()=>document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>formPakai(ak.find(x=>x.id===b.dataset.p)));
+ }else if(tab==="jadwal"){
+  const aid=new Set(ak.map(s=>s.id)),jd=P.jd.filter(j=>aid.has(j.siklusId)).sort((a,b)=>a.jam.localeCompare(b.jam)),st=jadwalStatus(jd,P.pk,hs);
+  h+=jd.length?jd.map(j=>`<div class="card"><div class="row"><b>${j.jam} · ${esc(P.nama(j.jenisId))}</b><span class="tag ${st[j.id]?"":"off"}">${st[j.id]?"Sudah dicatat":"Belum hari ini"}</span></div><p class="mu">${esc(P.nm(j.siklusId))}${j.kg?" · rencana "+kgf(j.kg):""}</p><div class="btns"><button class="btn dan sm" data-hj="${j.id}">Hapus jadwal</button></div></div>`).join(""):`<div class="card empty"><div class="ic">⏰</div><h2>Belum ada jadwal</h2><p class="mu">Tambahkan jam pemberian pakan agar muncul pengingat.</p></div>`;
+  const nt="Notification"in window&&Notification.permission==="default";
+  h+=`<div class="card"><h2>Pengingat</h2><p class="mu">Pengingat muncul di Dashboard saat jadwal lewat dan pakan belum dicatat.${"Notification"in window?" Notifikasi HP hanya muncul saat aplikasi sedang dibuka.":""}</p>${nt?`<div class="btns"><button class="btn sec sm" id="nt">Aktifkan notifikasi</button></div>`:""}</div>`;
+  fab=`<button class="btn fab" id="aj">+ Jadwal pakan</button>`;
+  after=()=>{$("#aj").onclick=()=>formJadwal();if($("#nt"))$("#nt").onclick=async()=>{await Notification.requestPermission();route()};
+   document.querySelectorAll("[data-hj]").forEach(b=>b.onclick=()=>konfirmasi("Hapus jadwal?","Jadwal ini tidak akan diingatkan lagi.",async()=>{await dbDel("jadwalPakan",b.dataset.hj);route()},"Hapus"))};
+ }else if(tab==="riwayat"){
+  const L=[...P.be.map(b=>({...b,t:"beli"})),...P.pk.map(p=>({...p,t:"pakai"}))].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)||b.dibuat-a.dibuat);
+  h+=L.length?L.map(r=>{const ak2=P.ss.find(s=>s.id===r.siklusId)?.status==="aktif",b=`<div class="row"><b>${r.t==="beli"?"Pembelian":"Pemberian"} · ${esc(P.nama(r.jenisId))}</b><span class="mu">${tgl(r.tanggal)}</span></div><p class="mu">${esc(P.nm(r.siklusId))} · ${r.t==="beli"?kgf(r.kg)+" · "+rp(r.kg*r.hargaKg):kgf(r.diberi)+(r.sisa?" · sisa "+kgf(r.sisa):"")}</p>`;
+   return r.batal?`<div class="card rw bt">${b}<p class="kor">Dibatalkan: ${esc(r.alasanBatal)}</p></div>`:ak2?`<button class="card rw" data-r="${r.t}:${r.id}">${b}</button>`:`<div class="card rw">${b}</div>`}).join(""):`<div class="card empty"><p class="mu">Belum ada transaksi pakan.</p></div>`;
+  after=()=>document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const [t,id]=b.dataset.r.split(":"),r=t==="beli"?P.be.find(x=>x.id===id):P.pk.find(x=>x.id===id);
+   batalkan(t==="beli"?"pembelianPakan":"pakan",r,t==="beli"?"pembelian":"pemberian pakan",t==="beli"?async()=>{const Q=await muatPakan(),j=Q.j.find(x=>x.id===r.jenisId);return Q.stok(j)-r.kg<-1e-9?"Pembatalan membuat stok minus.":null}:null)});
+ }else{
+  h+=P.j.length?P.j.map(x=>{const bl=P.be.filter(b=>!b.batal&&b.jenisId===x.id).reduce((t,b)=>t+b.kg,0),pm=P.pk.filter(p=>!p.batal&&p.jenisId===x.id).reduce((t,p)=>t+p.diberi,0),st=P.stok(x),pakai=P.be.some(b=>b.jenisId===x.id)||P.pk.some(p=>p.jenisId===x.id);
+   return`<div class="card"><div class="row"><b>${esc(x.nama)}</b><span class="tag">${esc(x.kategori)}</span></div><p class="mu">${rp(x.hargaKg)}/kg · stok awal ${kgf(x.stokAwal)}</p><div class="mini" style="margin-top:8px"><div><b>${kgf(bl)}</b><span>Dibeli</span></div><div><b>${kgf(pm)}</b><span>Diberikan</span></div><div><b${st<=0?' style="color:var(--rd)"':""}>${kgf(st)}</b><span>Stok akhir</span></div></div><div class="btns"><button class="btn sm" data-be="${x.id}">Beli</button><button class="btn sec sm" data-ub="${x.id}">Ubah</button>${pakai?"":`<button class="btn dan sm" data-hp="${x.id}">Hapus</button>`}</div></div>`}).join(""):`<div class="card empty"><div class="ic">🌾</div><h2>Belum ada jenis pakan</h2><p class="mu">Tambahkan jenis pakan (starter atau finisher), harga, dan stok awal.</p></div>`;
+  fab=`<button class="btn fab" id="aj">+ Jenis pakan</button>`;
+  after=()=>{$("#aj").onclick=()=>formJenis(null,false);
+   document.querySelectorAll("[data-be]").forEach(b=>b.onclick=()=>formBeli(P.j.find(x=>x.id===b.dataset.be)));
+   document.querySelectorAll("[data-ub]").forEach(b=>b.onclick=()=>{const x=P.j.find(y=>y.id===b.dataset.ub);formJenis(x,P.be.some(q=>q.jenisId===x.id)||P.pk.some(q=>q.jenisId===x.id))});
+   document.querySelectorAll("[data-hp]").forEach(b=>b.onclick=()=>konfirmasi("Hapus jenis pakan?","Jenis pakan ini belum punya transaksi.",async()=>{await dbDel("jenisPakan",b.dataset.hp);route()},"Hapus"))};
+ }
+ shell("pakan","Pakan",h,fab);after();
+}
+function formJenis(x,terkunci){
+ sheet(x?"Ubah jenis pakan":"Tambah jenis pakan",field("nama","Nama pakan","text",x?.nama||"",'placeholder="Contoh: Starter 511"')+sel("kategori","Kategori",[["Starter","Starter"],["Finisher","Finisher"]])+field("hargaKg","Harga per kg (Rp)","number",x?.hargaKg??"",'inputmode="numeric" min="0"')+field("stokAwal","Stok awal (kg)","number",x?.stokAwal??"0",'inputmode="decimal" min="0" step="0.01"'+(terkunci?" disabled":""))+(terkunci?`<p class="mu" style="margin-top:6px">Stok awal terkunci karena sudah ada transaksi.</p>`:""),
+ async f=>{const n=(f.nama||"").trim(),h=Number(f.hargaKg),s=terkunci?x.stokAwal:Number(f.stokAwal||0);
+  if(!n)throw new Error("Nama pakan wajib diisi.");if(f.hargaKg===""||!(h>=0))throw new Error("Isi harga per kg (0 atau lebih).");if(!(s>=0))throw new Error("Stok awal tidak boleh negatif.");
+  if((await dbAll("jenisPakan")).some(j=>j.id!==x?.id&&j.nama.toLowerCase()===n.toLowerCase()))throw new Error("Nama pakan sudah ada.");
+  await dbPut("jenisPakan",{id:x?.id||uid(),nama:n,kategori:f.kategori,satuan:"kg",hargaKg:h,stokAwal:s,dibuat:x?.dibuat||Date.now()});toast("Tersimpan");route()});
+ if(x)document.querySelector("#f_kategori").value=x.kategori;
+}
+async function formBeli(x){
+ const P=await muatPakan(),o=aktifOpt(P);if(!o.length)return tanpaSiklus();
+ sheet("Beli "+esc(x.nama),field("tanggal","Tanggal beli","date",today(),`max="${today()}"`)+sel("siklusId","Untuk kandang / siklus",o)+field("kg","Jumlah (kg)","number","",'inputmode="decimal" step="0.01" min="0"')+field("hargaKg","Harga per kg (Rp)","number",x.hargaKg,'inputmode="numeric" min="0"'),async f=>{
+  const e=validasiBeli({...f,hariIni:today()});if(e)throw new Error(e);
+  const s=await dbGet("siklus",f.siklusId);if(!s||s.status!=="aktif")throw new Error("Siklus tidak berjalan.");
+  const kg=Number(f.kg),hg=Number(f.hargaKg);
+  if((await dbAll("pembelianPakan")).some(b=>!b.batal&&b.jenisId===x.id&&b.siklusId===s.id&&b.tanggal===f.tanggal&&b.kg===kg&&Date.now()-b.dibuat<12e4))throw new Error("Pembelian yang sama baru saja disimpan.");
+  await dbPut("pembelianPakan",{id:uid(),jenisId:x.id,kandangId:s.kandangId,siklusId:s.id,tanggal:f.tanggal,kg,hargaKg:hg,batal:false,dibuat:Date.now()});toast("Pembelian tersimpan");route()})}
+async function formPakai(s){
+ const P=await muatPakan();if(!P.j.length)return sheet("Belum ada jenis pakan",`<p class="mu" style="margin-top:6px">Tambahkan jenis pakan di tab Stok dulu.</p>`,async()=>{},"Mengerti");
+ sheet("Catat pakan · "+esc(P.nm(s.id)),field("tanggal","Tanggal","date",today(),`min="${s.tglMasuk}" max="${today()}"`)+sel("jenisId","Jenis pakan",P.j.map(j=>[j.id,j.nama+" (stok "+kgf(P.stok(j))+")"]))+field("diberi","Pakan diberikan (kg)","number","",'inputmode="decimal" step="0.01" min="0"')+field("sisa","Sisa tidak termakan (kg, boleh 0)","number","0",'inputmode="decimal" step="0.01" min="0"'),async f=>{
+  const cur=await dbGet("siklus",s.id);if(cur.status!=="aktif")throw new Error("Siklus sudah selesai. Data terkunci.");
+  const Q=await muatPakan(),j=Q.j.find(y=>y.id===f.jenisId);if(!j)throw new Error("Pilih jenis pakan.");
+  const e=validasiPakai({...f,tglMasuk:cur.tglMasuk,hariIni:today(),stok:Q.stok(j)});if(e)throw new Error(e);
+  const d=Number(f.diberi),sr=Number(f.sisa||0);
+  if(Q.pk.some(p=>!p.batal&&p.siklusId===s.id&&p.jenisId===j.id&&p.tanggal===f.tanggal&&p.diberi===d&&p.sisa===sr&&Date.now()-p.dibuat<12e4))throw new Error("Catatan yang sama baru saja disimpan.");
+  await dbPut("pakan",{id:uid(),kandangId:s.kandangId,siklusId:s.id,jenisId:j.id,tanggal:f.tanggal,diberi:d,sisa:sr,batal:false,dibuat:Date.now()});toast("Pakan tercatat");route()})}
+async function formJadwal(){
+ const P=await muatPakan(),o=aktifOpt(P);if(!o.length)return tanpaSiklus();
+ if(!P.j.length)return sheet("Belum ada jenis pakan",`<p class="mu" style="margin-top:6px">Tambahkan jenis pakan di tab Stok dulu.</p>`,async()=>{},"Mengerti");
+ sheet("Tambah jadwal pakan",sel("siklusId","Kandang / siklus",o)+sel("jenisId","Jenis pakan",P.j.map(j=>[j.id,j.nama]))+field("jam","Jam pemberian","time","06:00")+field("kg","Rencana jumlah (kg, boleh kosong)","number","",'inputmode="decimal" step="0.01" min="0"'),async f=>{
+  if(!/^\d\d:\d\d$/.test(f.jam||""))throw new Error("Isi jam pemberian.");
+  const s=await dbGet("siklus",f.siklusId);if(!s||s.status!=="aktif")throw new Error("Siklus tidak berjalan.");
+  if((await dbAll("jadwalPakan")).some(j=>j.siklusId===f.siklusId&&j.jenisId===f.jenisId&&j.jam===f.jam))throw new Error("Jadwal yang sama sudah ada.");
+  if(f.kg!==""&&!(Number(f.kg)>0))throw new Error("Rencana jumlah harus lebih dari 0.");
+  await dbPut("jadwalPakan",{id:uid(),kandangId:s.kandangId,siklusId:s.id,jenisId:f.jenisId,jam:f.jam,kg:f.kg===""?null:Number(f.kg),dibuat:Date.now()});toast("Jadwal tersimpan");route()})}
+async function pagePakanHarian(sid){
+ const P=await muatPakan(),s=P.ss.find(x=>x.id===sid);if(!s){location.hash="#/pakan/pakai";return}
+ const hr=konsumsiHarian(s,P.ms.filter(m=>m.siklusId===sid),P.pk.filter(p=>p.siklusId===sid)).reverse();
+ shell("pakan","Rincian pakan",`<p style="margin-bottom:10px"><a href="#/pakan/pakai" style="color:var(--g6)">‹ Pemakaian</a></p><div class="card"><b>${esc(P.nm(sid))}</b>${hr.length?`<div style="overflow-x:auto;margin-top:8px"><table class="tb"><tr><th>Tanggal</th><th>Diberi (kg)</th><th>Sisa (kg)</th><th>Termakan (kg)</th><th>Kum. (kg)</th><th>g/ekor</th></tr>${hr.map(x=>`<tr><td>${tgl(x.tanggal)}</td><td>${num(+x.diberi.toFixed(2))}</td><td>${num(+x.sisa.toFixed(2))}</td><td>${num(+x.konsumsi.toFixed(2))}</td><td>${num(+x.kumulatif.toFixed(2))}</td><td>${Math.round(x.perEkorG)}</td></tr>`).join("")}</table></div><p class="mu" style="font-size:12.5px;margin-top:8px">Termakan = estimasi (diberi − sisa). g/ekor memakai ayam hidup pada hari itu.</p>`:`<p class="mu" style="margin-top:6px">Belum ada catatan pakan.</p>`}</div>`)}
+
+/* ===== Pengingat jadwal ===== */
+async function jatuhTempo(){
+ const P=await muatPakan(),hs=today(),now=new Date().toTimeString().slice(0,5),ak=new Set(P.ss.filter(s=>s.status==="aktif").map(s=>s.id)),jd=P.jd.filter(j=>ak.has(j.siklusId)),st=jadwalStatus(jd,P.pk,hs);
+ return{P,due:jd.filter(j=>j.jam<=now&&!st[j.id]).sort((a,b)=>a.jam.localeCompare(b.jam))}}
+async function pengingatHtml(){const {P,due}=await jatuhTempo();if(!due.length)return"";
+ return`<a class="card" href="#/pakan/pakai" style="display:block;text-decoration:none;color:inherit;border-color:var(--am)"><b>Pengingat pakan</b>${due.map(j=>`<p class="mu">${j.jam} · ${esc(P.nm(j.siklusId))} · ${esc(P.nama(j.jenisId))} belum dicatat</p>`).join("")}</a>`}
+async function cekNotifikasi(){
+ try{if(!user||!("Notification"in window)||Notification.permission!=="granted")return;
+  const {P,due}=await jatuhTempo();
+  for(const j of due){const k="bfc_n_"+j.id+"_"+today();if(localStorage.getItem(k))continue;localStorage.setItem(k,1);
+   await kirimNotif("Waktunya pakan "+j.jam,{body:P.nm(j.siklusId)+" · "+P.nama(j.jenisId),icon:"icon.svg"})}
+  const AL=await hitungAl();for(const a of AL.filter(x=>x.level==="merah"||x.level==="kuning")){const k="bfc_na_"+a.id+"_"+today();if(localStorage.getItem(k))continue;localStorage.setItem(k,1);await kirimNotif((a.level==="merah"?"Peringatan: ":"Perhatian: ")+a.judul,{body:a.detail,icon:"icon.svg"})}}catch(e){}}
+
+/* ===== Keuangan ===== */
+const rpS=n=>(n<0?"−":"")+rp(Math.abs(n));
+const kv=(a,b,c="")=>`<div class="kv ${c}"><span>${a}</span><b>${b}</b></div>`;
+const kecil=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.7))};i.onerror=()=>no(new Error("Bukti harus berupa file gambar."));i.src=u});
+async function muatKeu(){const [m,tr,be,bs]=await Promise.all([muat(),dbAll("keuangan"),dbAll("pembelianPakan"),dbAll("beratBadan")]);return{...m,tr,be,bs}}
+async function pageKeuangan(tab){
+ const Q=await muatKeu(),{ks,ss,rec}=Q;
+ if(!ss.length)return shell("keuangan","Keuangan",`<div class="card empty"><div class="ic">💰</div><h2>Belum ada siklus</h2><p class="mu">Mulai siklus di menu Kandang. Keuangan dicatat terpisah untuk setiap siklus.</p></div>`);
+ const kid=localStorage.getItem("bfc_keu_kandang")||"",opts=ss.filter(s=>!kid||s.kandangId===kid).sort((a,b)=>(b.status==="aktif")-(a.status==="aktif")||b.tglMasuk.localeCompare(a.tglMasuk));
+ let sid=localStorage.getItem("bfc_keu_siklus");if(!opts.some(s=>s.id===sid))sid=opts[0]&&opts[0].id;
+ const nmS=s=>((ks.find(k=>k.id===s.kandangId)||{}).nama||"?")+" · "+s.nama+(s.status==="aktif"?"":" (selesai)");
+ let h=`<div class="card"><label for="fk" style="margin-top:0">Kandang</label><select id="fk"><option value="">Semua kandang</option>${ks.map(k=>`<option value="${k.id}"${k.id===kid?" selected":""}>${esc(k.nama)}</option>`).join("")}</select><label for="fs">Siklus</label><select id="fs">${opts.map(s=>`<option value="${s.id}"${s.id===sid?" selected":""}>${esc(nmS(s))}</option>`).join("")}</select></div>`;
+ const pasang=()=>{$("#fk").onchange=e=>{localStorage.setItem("bfc_keu_kandang",e.target.value);route()};$("#fs").onchange=e=>{localStorage.setItem("bfc_keu_siklus",e.target.value);route()}};
+ if(!sid){shell("keuangan","Keuangan",h+`<div class="card empty"><p class="mu">Kandang ini belum punya siklus.</p></div>`);return pasang()}
+ const s=ss.find(x=>x.id===sid),tr=Q.tr.filter(t=>t.siklusId===sid),be=Q.be.filter(b=>b.siklusId===sid),hid=hitung(s,rec(sid),today()).hidup,selesai=s.status!=="aktif";
+ const R=ringkasKeuangan({trx:tr,beliPakan:be,hidup:hid,estimasi:s.estimasi,selesai});
+ h+=`<div class="tabs">${[["ringkasan","Ringkasan"],["transaksi","Transaksi"]].map(([t,l])=>`<a href="#/keuangan/${t}" class="${t===tab?"on":""}">${l}</a>`).join("")}</div>`;
+ let after=()=>{};
+ if(tab==="transaksi"){
+  const auto=be.map(b=>({id:b.id,auto:1,jenis:"keluar",kategori:"Pembelian pakan",tanggal:b.tanggal,nominal:b.kg*b.hargaKg,keterangan:kgf(b.kg)+" · "+rp(b.hargaKg)+"/kg (dari menu Pakan)",batal:b.batal,alasanBatal:b.alasanBatal,dibuat:b.dibuat}));
+  const L=[...tr,...auto].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)||b.dibuat-a.dibuat);
+  h+=L.length?L.map(t=>`<div class="card${t.batal?" bt":""}"><div class="row"><b>${esc(t.kategori)}</b><b class="${t.jenis==="masuk"?"pos":"neg"}">${t.jenis==="masuk"?"+":"−"}${rp(t.nominal)}</b></div><p class="mu">${tgl(t.tanggal)}${t.kategori==="Penjualan ayam"?` · ${num(t.ekor)} ekor · ${kgf(t.kg)} · ${rp(t.hargaKg)}/kg`:""}${t.keterangan?" · "+esc(t.keterangan):""}</p>${t.batal?`<p class="kor">Dibatalkan: ${esc(t.alasanBatal)}</p>`:t.auto?"":`<div class="btns">${t.adaBukti?`<button class="btn sec sm" data-bk="${t.id}">Lihat bukti</button>`:""}<button class="btn sec sm" data-bt="${t.id}">Batalkan</button></div>`}</div>`).join(""):`<div class="card empty"><div class="ic">🧾</div><h2>Belum ada transaksi</h2><p class="mu">Ketuk Tambah transaksi untuk mencatat pengeluaran atau pemasukan siklus ini.</p></div>`;
+  after=()=>{document.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{const r=tr.find(x=>x.id===b.dataset.bt);batalkan("keuangan",r,r.kategori+" "+rp(r.nominal),null,true)});
+   document.querySelectorAll("[data-bk]").forEach(b=>b.onclick=async()=>{const x=await dbGet("buktiKeuangan",b.dataset.bk);sheet("Bukti transaksi",x?`<img src="${x.data}" alt="Bukti transaksi" style="width:100%;border-radius:10px;margin-top:8px">`:`<p class="mu">Bukti tidak ditemukan.</p>`,async()=>{},"Tutup")})};
+ }else{
+  const warna=r=>r<0?"neg":"pos",pc=v=>R.biaya>0?v/R.biaya*100:0;
+  const status=R.adaPenjualan?(selesai?"Aktual (siklus selesai)":"Aktual sementara (siklus berjalan)"):"Belum ada penjualan ayam";
+  h+=`<div class="card"><p class="mu">${esc(status)}</p>${R.adaPenjualan?`<div class="big ${warna(R.laba)}">${R.laba>=0?"Laba ":"Rugi "}${rp(Math.abs(R.laba))}</div><p class="mu">Margin ${R.margin==null?"-":pct(R.margin)}</p>`:`<div class="big">${rp(R.biaya)}</div><p class="mu">Biaya produksi sejauh ini. Laba aktual muncul setelah penjualan ayam dicatat.</p>`}${kv("Total pendapatan",rp(R.pendapatan))}${kv("Total biaya produksi",rp(R.biaya))}${R.adaPenjualan?kv("Ayam terjual",num(R.ekorJual)+" ekor · "+kgf(R.kgJual)):""}</div>
+  <div class="card"><h2>Biaya produksi</h2><div class="stk"><i style="width:${pc(R.doc)}%;background:#0f3d22"></i><i style="width:${pc(R.pakan)}%;background:#3b9a63"></i><i style="width:${pc(R.ops)}%;background:#9fd9b4"></i></div>
+  ${kv("<span class='dot' style='background:#0f3d22'></span>Pembelian DOC",rp(R.doc))}${kv("<span class='dot' style='background:#3b9a63'></span>Biaya pakan",rp(R.pakan))}${kv("<span class='dot' style='background:#9fd9b4'></span>Biaya operasional",rp(R.ops))}${kv("Total",rp(R.biaya),"tot")}
+  <p class="mu" style="font-size:12.5px;margin-top:6px">Biaya pakan dihitung dari pembelian pakan di menu Pakan (bukan dari pakan yang terpakai). Sisa stok pakan belum dikurangkan.</p>
+  ${Object.keys(R.perKat).filter(k=>k!=="Pembelian DOC").map(k=>kv(esc(k),rp(R.perKat[k]),"sub")).join("")}</div>
+  <div class="card"><h2>Biaya per satuan</h2>${R.perEkor?kv("Per ekor ("+(R.perEkor.basis==="terjual"?"terjual":"ayam hidup")+")",rp(R.perEkor.nilai)):kv("Per ekor","-")}${R.perKg?kv("Per kg ("+(R.perKg.basis==="terjual"?"terjual":"estimasi panen")+")",rp(R.perKg.nilai)):kv("Per kg","belum ada data")}</div>
+  <div class="card est"><div class="row"><h2>Estimasi panen</h2><span class="tag off">Estimasi</span></div>`;
+  if(selesai)h+=`<p class="mu">Siklus selesai. Angka yang berlaku adalah laba aktual di atas.</p>`;
+  else if(R.est)h+=`<p class="mu">${num(R.est.sisaEkor)} ekor belum terjual × ${num(s.estimasi.bobotG)} g × ${rp(s.estimasi.hargaKg)}/kg</p>${kv("Estimasi berat panen",kgf(R.est.kg))}${kv("Estimasi pendapatan sisa ayam",rp(R.est.pendapatanSisa))}${kv("Estimasi total pendapatan",rp(R.est.pendapatan))}${kv("Estimasi "+(R.est.laba>=0?"laba":"rugi"),rpS(R.est.laba),warna(R.est.laba))}${kv("Estimasi margin",R.est.margin==null?"-":pct(R.est.margin))}<p class="mu" style="font-size:12.5px;margin-top:6px">Memakai biaya sampai hari ini. Biaya berikutnya (pakan, listrik, dll.) akan mengurangi laba.</p>`;
+  else h+=`<p class="mu">Isi perkiraan bobot panen dan harga jual untuk melihat estimasi laba.</p>`;
+  if(!selesai)h+=`<div class="btns"><button class="btn sec sm" id="es">${R.est?"Ubah estimasi":"Atur estimasi"}</button></div>`;
+  h+=`</div>`;
+  after=()=>{if($("#es"))$("#es").onclick=()=>{const lb=Q.bs.filter(b=>b.siklusId===sid&&!b.batal).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).pop();
+   sheet("Estimasi panen",`<p class="mu" style="margin-top:6px">Ayam hidup sekarang: ${num(hid)} ekor${lb?` · rata-rata sampling terakhir ${fg(rata(lb.totalKg,lb.jumlah))} (${tgl(lb.tanggal)})`:""}</p>`+field("bobotG","Perkiraan bobot panen (gram per ekor)","number",s.estimasi?.bobotG??"",'inputmode="numeric" min="1"')+field("hargaKg","Perkiraan harga jual (Rp per kg)","number",s.estimasi?.hargaKg??"",'inputmode="numeric" min="1"'),async f=>{
+    const b=Number(f.bobotG),hg=Number(f.hargaKg);if(!(b>=100&&b<=8000))throw new Error("Bobot panen harus antara 100 dan 8.000 gram.");if(!(hg>0))throw new Error("Isi harga jual per kg.");
+    const cur=await dbGet("siklus",sid);await dbPut("siklus",{...cur,estimasi:{bobotG:b,hargaKg:hg}});toast("Estimasi tersimpan");route()})}};
+ }
+ shell("keuangan","Keuangan",h,`<button class="btn fab" id="tx">+ Tambah transaksi</button>`);pasang();$("#tx").onclick=()=>formTrx(sid);after();
+}
+async function formTrx(sid){
+ const Q=await muatKeu(),nmS=s=>((Q.ks.find(k=>k.id===s.kandangId)||{}).nama||"?")+" · "+s.nama+(s.status==="aktif"?"":" (selesai)");
+ sheet("Tambah transaksi",sel("jenis","Jenis",[["keluar","Pengeluaran"],["masuk","Pemasukan"]])+sel("kategori","Kategori",KAT_KELUAR.map(x=>[x,x]))+sel("siklusId","Kandang / siklus",Q.ss.map(s=>[s.id,nmS(s)]))+field("tanggal","Tanggal transaksi","date",today(),`max="${today()}"`)+
+  `<div id="bn">${field("nominal","Nominal (Rp)","number","",'inputmode="numeric" min="1" step="1"')}</div><div id="bj" hidden>${field("ekor","Jumlah ayam terjual (ekor)","number","",'inputmode="numeric" min="1" step="1"')+field("kg","Total berat terjual (kg)","number","",'inputmode="decimal" step="0.01" min="0"')+field("hargaKg","Harga per kg (Rp)","number","",'inputmode="numeric" min="1"')}<p id="tj" class="mu" style="margin-top:6px"></p></div>`+field("ket","Keterangan (boleh kosong)","text")+`<label for="f_bukti">Bukti transaksi (foto, boleh kosong)</label><input id="f_bukti" name="bukti" type="file" accept="image/*">`,
+ async f=>{
+  const s=Q.ss.find(x=>x.id===f.siklusId);if(!s)throw new Error("Pilih siklus.");
+  const jual=f.jenis==="masuk"&&f.kategori==="Penjualan ayam",lama=(await dbAll("keuangan")).filter(t=>t.siklusId===s.id&&!t.batal);
+  const hid=hitung(s,Q.rec(s.id),today()).hidup,e=validasiTrx({...f,tglMasuk:s.tglMasuk,hariIni:today(),hidup:hid,ekorTerjual:lama.filter(t=>t.kategori==="Penjualan ayam").reduce((t,x)=>t+x.ekor,0)});if(e)throw new Error(e);
+  const nom=jual?nominalPenjualan(Number(f.kg),Number(f.hargaKg)):Number(f.nominal);
+  if(lama.some(t=>t.kategori===f.kategori&&t.tanggal===f.tanggal&&t.nominal===nom&&Date.now()-t.dibuat<12e4))throw new Error("Transaksi yang sama baru saja disimpan.");
+  let bukti=null;const fl=f.bukti;if(fl&&fl.size){if(fl.size>15e6)throw new Error("File bukti terlalu besar (maksimal 15 MB).");bukti=await kecil(fl)}
+  const id=uid();await dbPut("keuangan",{id,kandangId:s.kandangId,siklusId:s.id,jenis:f.jenis,kategori:f.kategori,tanggal:f.tanggal,nominal:nom,keterangan:(f.ket||"").trim(),...(jual?{ekor:Number(f.ekor),kg:Number(f.kg),hargaKg:Number(f.hargaKg)}:{}),adaBukti:!!bukti,batal:false,dibuat:Date.now()});
+  if(bukti)await dbPut("buktiKeuangan",{id,data:bukti});
+  localStorage.setItem("bfc_keu_siklus",s.id);toast("Transaksi tersimpan");route()});
+ const sh=document.querySelector(".sheet"),q=i=>sh.querySelector("#f_"+i);q("siklusId").value=sid;
+ const tog=()=>{const j=q("jenis").value==="masuk"&&q("kategori").value==="Penjualan ayam";sh.querySelector("#bj").hidden=!j;sh.querySelector("#bn").hidden=j;
+  sh.querySelector("#tj").innerHTML=j&&+q("kg").value>0&&+q("hargaKg").value>0?`Nominal: <b>${rp(nominalPenjualan(+q("kg").value,+q("hargaKg").value))}</b>`:""};
+ q("jenis").onchange=()=>{q("kategori").innerHTML=(q("jenis").value==="keluar"?KAT_KELUAR:KAT_MASUK).map(x=>`<option>${x}</option>`).join("");tog()};q("kategori").onchange=tog;sh.oninput=tog;tog();
+}
+
+/* ===== Laporan, grafik, peringatan ===== */
+const JENIS_LAP=[["populasi","1. Populasi ayam"],["mortalitas","2. Mortalitas harian & kumulatif"],["afkir","3. Afkir"],["berat","4. Berat badan vs target Cobb"],["konsumsi","5. Konsumsi pakan"],["stok","6. Stok pakan"],["fcr","7. FCR"],["pengeluaran","8. Pengeluaran"],["pendapatan","9. Pendapatan"],["labarugi","10. Laba rugi per siklus"]];
+const FM={tgl:v=>tgl(v),int:v=>num(Math.round(v)),n1:v=>(+v).toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1}),n2:v=>(+v).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2}),g:v=>fg(v),kg:v=>kgf(v),rp:v=>rpS(v),pct:v=>pct(+v),txt:v=>String(v)};
+const fmtC=(v,f)=>v==null||v===""||(typeof v==="number"&&!isFinite(v))?"-":(FM[f]||FM.txt)(v);
+const getAmbang=()=>{try{return{...AMBANG0,...JSON.parse(localStorage.getItem("bfc_ambang")||"{}")}}catch(e){return{...AMBANG0}}};
+const jamSekarang=()=>new Date().toTimeString().slice(0,5);
+async function muatAll(){const n=["kandang","siklus","monitoring","beratBadan","standarCobb","pakan","pembelianPakan","jenisPakan","keuangan"],r=await Promise.all(n.map(x=>dbAll(x)));return{ks:r[0],ss:r[1],ms:r[2],bs:r[3],st:r[4],pk:r[5],be:r[6],j:r[7],tr:r[8]}}
+function unduh(nama,bytes,mime){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([bytes],{type:mime}));a.href=u;a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3);toast("File "+nama+" dibuat")}
+function chartSvg(g){
+ const all=g.series.flatMap(x=>x.pts);if(!all.length)return`<p class="mu">Belum ada data untuk grafik.</p>`;
+ const mx=Math.max(1,...all.map(p=>p[0])),my=Math.max(1e-9,...all.map(p=>p[1]))*1.1,W=320,H=200,L=44,B=26,X=u=>L+u/mx*(W-L-10),Y=v=>H-B-v/my*(H-B-10),C=["#1f7a45","#b7791f","#3b6ea5"],lb=v=>my>=20?Math.round(v):(Math.round(v*10)/10).toString().replace(".",",");
+ let s="";for(let i=0;i<=4;i++){const v=my*i/4;s+=`<line x1="${L}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${L-4}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="var(--mu)">${lb(v)}</text>`}
+ const st=Math.max(1,Math.ceil(mx/5));for(let u=0;u<=mx;u+=st)s+=`<text x="${X(u)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--mu)">${u}</text>`;
+ g.series.forEach((x,i)=>{const c=C[i%3];if(x.tipe==="bar"){const w=Math.max(3,(W-L-10)/mx*.6);s+=x.pts.map(p=>`<rect x="${X(p[0])-w/2}" y="${Y(p[1])}" width="${w}" height="${H-B-Y(p[1])}" fill="${c}" opacity=".55"/>`).join("")}
+  else if(x.pts.length){s+=`<path d="${x.pts.map((p,k)=>(k?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="2.4"${x.dash?' stroke-dasharray="5 4"':""}/>`+(x.pts.length<=40?x.pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${c}"/>`).join(""):"")}});
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%" role="img" aria-label="Grafik ${esc(g.yl)}">${s}</svg><p class="mu" style="font-size:12.5px">${g.series.map((x,i)=>`<b style="color:${C[i%3]}">${x.tipe==="bar"?"▮":x.dash?"╌":"━"}</b> ${esc(x.nama)}`).join(" &nbsp; ")} · sumbu bawah: umur (hari) · sumbu tegak: ${esc(g.yl)}</p>`}
+function susunExcel(L,sub){const rows=[[{v:L.judul,b:1}],[sub],[]];L.ringkas.forEach(([a,v,f])=>rows.push([a,NUMF.includes(f)&&typeof v==="number"&&isFinite(v)?Math.round(v*1e4)/1e4:fmtC(v,f)]));rows.push([]);
+ rows.push(L.kolom.map(c=>({v:c.l,b:1})));L.baris.forEach(r=>rows.push(r.map((v,i)=>{const f=L.kolom[i].f;return NUMF.includes(f)&&typeof v==="number"&&isFinite(v)?Math.round(v*1e4)/1e4:fmtC(v,f)==="-"?"":fmtC(v,f)})));
+ if(L.catatan.length){rows.push([]);L.catatan.forEach(c=>rows.push([c]))}return rows}
+const NUMF=["int","n1","n2","g","kg","rp","pct"];
+async function pageLaporan(jenis){
+ jenis=JENIS_LAP.some(x=>x[0]===jenis)?jenis:"populasi";
+ const A=await muatAll();let f={kid:"",sid:"",dari:"",sampai:""};try{f={...f,...JSON.parse(localStorage.getItem("bfc_lap")||"{}")}}catch(e){}
+ const simpan=()=>localStorage.setItem("bfc_lap",JSON.stringify(f));
+ if(!A.ss.length)return shell("laporan","Laporan",`<div class="card empty"><div class="ic">📊</div><h2>Belum ada siklus</h2><p class="mu">Laporan dibuat dari data siklus. Mulai siklus di menu Kandang.</p></div>`);
+ const opts=A.ss.filter(s=>!f.kid||s.kandangId===f.kid).sort((a,b)=>(b.status==="aktif")-(a.status==="aktif")||b.tglMasuk.localeCompare(a.tglMasuk));
+ if(!opts.some(s=>s.id===f.sid))f.sid=opts[0]&&opts[0].id||"";
+ const nk=id=>(A.ks.find(k=>k.id===id)||{nama:"?"}).nama,nmS=s=>nk(s.kandangId)+" · "+s.nama+(s.status==="aktif"?"":" (selesai)");
+ let h=`<div class="card"><label for="lj" style="margin-top:0">Jenis laporan</label><select id="lj">${JENIS_LAP.map(([k,l])=>`<option value="${k}"${k===jenis?" selected":""}>${l}</option>`).join("")}</select>
+ <label for="lk">Kandang</label><select id="lk"><option value="">Semua kandang</option>${A.ks.map(k=>`<option value="${k.id}"${k.id===f.kid?" selected":""}>${esc(k.nama)}</option>`).join("")}</select>
+ <label for="lsx">Siklus pemeliharaan</label><select id="lsx">${opts.map(s=>`<option value="${s.id}"${s.id===f.sid?" selected":""}>${esc(nmS(s))}</option>`).join("")}</select>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="ld">Dari tanggal</label><input id="ld" type="date" value="${f.dari}"></div><div><label for="ls">Sampai tanggal</label><input id="ls" type="date" value="${f.sampai}"></div></div>
+ ${f.dari||f.sampai?`<div class="btns"><button class="btn sec sm" id="rt">Hapus filter tanggal</button></div>`:""}</div>`;
+ const pasang=()=>{$("#lj").onchange=e=>{location.hash="#/laporan/"+e.target.value};$("#lk").onchange=e=>{f.kid=e.target.value;f.sid="";simpan();route()};$("#lsx").onchange=e=>{f.sid=e.target.value;simpan();route()};
+  const tg=()=>{f.dari=$("#ld").value;f.sampai=$("#ls").value;if(f.dari&&f.sampai&&f.dari>f.sampai){toast("Tanggal awal harus sebelum tanggal akhir");return}simpan();route()};$("#ld").onchange=tg;$("#ls").onchange=tg;if($("#rt"))$("#rt").onclick=()=>{f.dari=f.sampai="";simpan();route()}};
+ if(!f.sid){shell("laporan","Laporan",h+`<div class="card empty"><p class="mu">Kandang ini belum punya siklus.</p></div>`);return pasang()}
+ const s=A.ss.find(x=>x.id===f.sid),ssLap=A.ss.filter(x=>!f.kid||x.kandangId===f.kid);
+ const L=buatLaporan(jenis,{...A,s,ss:ssLap,dari:f.dari,sampai:f.sampai,hariIni:today()});
+ const sub=nk(s.kandangId)+" · "+s.nama+" · Periode: "+(f.dari?tgl(f.dari):"awal")+" s/d "+(f.sampai?tgl(f.sampai):"hari ini")+" · dibuat "+tgl(today());
+ h+=`<div class="btns" style="margin:0 0 12px"><button class="btn" id="xp">Ekspor PDF</button><button class="btn sec" id="xx">Ekspor Excel</button></div>
+ <div class="card"><h2>${esc(L.judul)}</h2><p class="mu" style="margin-bottom:6px">${esc(sub)}</p>${L.ringkas.map(([a,v,fm])=>kv(esc(a),esc(fmtC(v,fm)))).join("")}</div>`;
+ if(L.grafik)h+=`<div class="card"><h2>Grafik</h2>${chartSvg(L.grafik)}</div>`;
+ h+=`<div class="card"><h2>Data</h2>${L.baris.length?`<div style="overflow-x:auto"><table class="tb"><tr>${L.kolom.map(c=>`<th>${esc(c.l)}</th>`).join("")}</tr>${L.baris.map(r=>`<tr>${r.map((v,i)=>`<td>${esc(fmtC(v,L.kolom[i].f))}</td>`).join("")}</tr>`).join("")}</table></div>`:`<p class="mu">Tidak ada data pada filter ini.</p>`}${L.catatan.map(c=>`<p class="mu" style="font-size:12.5px;margin-top:8px">${esc(c)}</p>`).join("")}</div>`;
+ shell("laporan","Laporan",h);pasang();
+ const nama="laporan-"+jenis+"-"+(nk(s.kandangId)+"-"+s.nama).toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+today();
+ $("#xp").onclick=()=>unduh(nama+".pdf",pdfBytes({judul:L.judul,sub,ringkas:L.ringkas.map(([a,v,fm])=>[a,fmtC(v,fm)]),kolom:L.kolom.map(c=>c.l),baris:L.baris.map(r=>r.map((v,i)=>fmtC(v,L.kolom[i].f))),catatan:L.catatan}),"application/pdf");
+ $("#xx").onclick=()=>unduh(nama+".xlsx",xlsxBytes(L.judul,susunExcel(L,sub)),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+/* ----- Peringatan ----- */
+const LV={merah:"Perlu tindakan",kuning:"Perhatian",hijau:"Aman",info:"Belum ada data"};
+const kartuAl=a=>`<div class="card al lv-${a.level}"><div class="row"><b>${esc(a.judul)}</b><span class="lvt">${LV[a.level]}</span></div><p class="mu">${esc(a.detail)}</p></div>`;
+async function hitungAl(){const A=await muatAll();return hitungPeringatan({...A,ambang:getAmbang(),hariIni:today(),jam:jamSekarang()})}
+async function peringatanRingkas(){const L=await hitungAl();if(!L.length)return"";const c=l=>L.filter(x=>x.level===l).length,pen=L.filter(x=>x.level==="merah"||x.level==="kuning").slice(0,3);
+ return`<a class="card" href="#/peringatan" style="display:block;text-decoration:none;color:inherit"><div class="row"><b>Peringatan</b><span class="mu">Lihat semua ›</span></div><div class="chips"><span class="lvt" style="--c:#b42318">${c("merah")} merah</span><span class="lvt" style="--c:#b7791f">${c("kuning")} kuning</span><span class="lvt" style="--c:#1f7a45">${c("hijau")} hijau</span></div>${pen.map(a=>`<p class="mu" style="margin-top:6px"><b style="color:${a.level==="merah"?"var(--rd)":"var(--am)"}">${a.level==="merah"?"Merah":"Kuning"}:</b> ${esc(a.judul)}</p>`).join("")}</a>`}
+async function pagePeringatan(){
+ const L=await hitungAl(),A=await muatAll(),am=getAmbang(),izin="Notification"in window?Notification.permission:"tidak didukung";
+ let h=`<div class="chips" style="margin-bottom:12px">${["merah","kuning","hijau"].map(l=>`<span class="lvt big2" style="--c:${{merah:"#b42318",kuning:"#b7791f",hijau:"#1f7a45"}[l]}">${L.filter(x=>x.level===l).length} ${l}</span>`).join("")}</div>`;
+ h+=L.length?L.map(kartuAl).join(""):`<div class="card empty"><div class="ic">🔔</div><h2>Belum ada yang dipantau</h2><p class="mu">Peringatan muncul untuk siklus yang sedang berjalan dan stok pakan.</p></div>`;
+ h+=`<div class="card"><h2>Ambang peringatan</h2>${kv("Mortalitas kumulatif maksimal",am.mortKumMax+"%")}${kv("Mortalitas harian maksimal",am.mortHarianMax+"%")}${kv("Berat minimal (merah di bawah)",am.beratMinPersen+"% target")}${kv("Penurunan konsumsi (kuning)",am.konsumsiTurunPersen+"%")}${kv("Stok pakan minimum",am.stokMinKg+" kg")}${kv("Batas jam pencatatan harian",am.jamCatat)}
+ <p class="mu" style="font-size:12.5px;margin-top:6px">Nilai awal hanya contoh. Sesuaikan dengan target peternakan Anda.</p><div class="btns"><button class="btn sm" id="am">Ubah ambang</button></div></div>
+ <div class="card"><h2>Notifikasi</h2><p class="mu">Status izin: <b>${izin==="granted"?"diizinkan":izin==="denied"?"ditolak":izin==="default"?"belum diminta":izin}</b>.</p>
+ <p class="mu" style="margin-top:6px">Notifikasi memerlukan izin dari browser. Saat ini notifikasi hanya muncul <b>selama aplikasi sedang terbuka</b> (termasuk di latar belakang HP yang belum ditutup). Aplikasi ini belum memakai server push, jadi tidak ada notifikasi saat aplikasi benar-benar tertutup. Peringatan tetap muncul di Dashboard setiap aplikasi dibuka.</p>
+ ${izin==="default"?`<div class="btns"><button class="btn sec sm" id="nt">Izinkan notifikasi</button></div>`:izin==="denied"?`<p class="mu" style="margin-top:6px">Untuk mengaktifkan, ubah izin notifikasi situs ini di pengaturan browser.</p>`:""}</div>`;
+ shell("peringatan","Peringatan",h);
+ if($("#nt"))$("#nt").onclick=async()=>{await Notification.requestPermission();route()};
+ $("#am").onclick=()=>sheet("Ubah ambang peringatan",field("mortKumMax","Mortalitas kumulatif maksimal (%)","number",am.mortKumMax,'inputmode="decimal" step="0.1" min="0"')+field("mortHarianMax","Mortalitas harian maksimal (% dari DOC)","number",am.mortHarianMax,'inputmode="decimal" step="0.1" min="0"')+field("beratMinPersen","Berat minimal (% dari target, merah jika di bawah)","number",am.beratMinPersen,'inputmode="decimal" step="1" min="1" max="100"')+field("konsumsiTurunPersen","Penurunan konsumsi per ekor (% , kuning; merah 2×)","number",am.konsumsiTurunPersen,'inputmode="decimal" step="1" min="1"')+field("stokMinKg","Stok pakan minimum (kg per jenis)","number",am.stokMinKg,'inputmode="decimal" min="0"')+field("jamCatat","Batas jam pencatatan harian","time",am.jamCatat),async f=>{
+  const e=validasiAmbang(f);if(e)throw new Error(e);localStorage.setItem("bfc_ambang",JSON.stringify({mortKumMax:+f.mortKumMax,mortHarianMax:+f.mortHarianMax,beratMinPersen:+f.beratMinPersen,konsumsiTurunPersen:+f.konsumsiTurunPersen,stokMinKg:+f.stokMinKg,jamCatat:f.jamCatat}));toast("Ambang disimpan");route()});
+}
+async function kirimNotif(t,o){const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();r?await r.showNotification(t,o):new Notification(t,o)}
+
+/* ===== Cadangan & pemulihan ===== */
+async function ambilSemua(){const db=await open();return new Promise((ok,no)=>{const t=db.transaction(STORE_NAMES,"readonly"),r={};STORE_NAMES.forEach(n=>{const q=t.objectStore(n).getAll();q.onsuccess=()=>{r[n]=q.result}});t.oncomplete=()=>ok(r);t.onerror=()=>no(t.error)})}
+async function susunCadangan(){const data=await ambilSemua();return JSON.stringify({app:NAMA_APP,versi:1,dibuat:new Date().toISOString(),jumlah:Object.fromEntries(STORE_NAMES.map(n=>[n,data[n].length])),pengaturan:{ambang:localStorage.getItem("bfc_ambang")},sidik:await sidik(JSON.stringify(data)),data})}
+async function pulihkan(d,pg){const db=await open();
+ await new Promise((ok,no)=>{const t=db.transaction(STORE_NAMES,"readwrite");STORE_NAMES.forEach(n=>{const o=t.objectStore(n);o.clear();d[n].forEach(x=>o.put(x))});t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error("Pemulihan dibatalkan"))});
+ if(pg&&pg.ambang)localStorage.setItem("bfc_ambang",pg.ambang);else localStorage.removeItem("bfc_ambang")}
+const bacaTeks=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error("File tidak bisa dibaca."));r.readAsText(f)});
+const catatCadangan=()=>localStorage.setItem("bfc_cadangan_terakhir",String(Date.now()));
+async function buatFileCadangan(awal){const teks=await susunCadangan(),nama="brunuxs-cadangan"+(awal?"-sebelum-pemulihan":"")+"-"+today()+".json";unduh(nama,new TextEncoder().encode(teks),"application/json");catatCadangan();return{teks,nama}}
+async function pengingatCadangan(){
+ const D=await dbAll("kandang");if(!D.length)return"";const t=Number(localStorage.getItem("bfc_cadangan_terakhir")||0),hari=t?Math.floor((Date.now()-t)/864e5):null;
+ if(t&&hari<7)return"";
+ return`<a class="card" href="#/cadangan" style="display:block;text-decoration:none;color:inherit;border-color:var(--am)"><b>Cadangan data</b><p class="mu">${t?"Cadangan terakhir "+hari+" hari lalu.":"Data belum pernah dicadangkan."} Semua data hanya ada di HP ini. Ketuk untuk membuat cadangan.</p></a>`}
+async function pageCadangan(){
+ const D=await ambilSemua(),n=k=>D[k].length,t=Number(localStorage.getItem("bfc_cadangan_terakhir")||0),mb=new Blob([JSON.stringify(D)]).size/1048576;
+ shell("cadangan","Cadangan & pemulihan",`<div class="card"><h2>Data di HP ini</h2>${kv("Kandang",num(n("kandang")))}${kv("Siklus",num(n("siklus")))}${kv("Catatan harian",num(n("monitoring")))}${kv("Sampling berat",num(n("beratBadan")))}${kv("Transaksi pakan",num(n("pakan")+n("pembelianPakan")))}${kv("Transaksi keuangan",num(n("keuangan")))}${kv("Foto bukti",num(n("buktiKeuangan")))}${kv("Perkiraan ukuran file",(mb<0.1?"< 0,1":mb.toLocaleString("id-ID",{maximumFractionDigits:1}))+" MB")}${kv("Cadangan terakhir",t?new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"belum pernah")}
+ <div class="btns"><button class="btn" id="cb">Buat cadangan (unduh file)</button>${navigator.canShare&&navigator.canShare({files:[new File([""],"a.json",{type:"application/json"})]})?`<button class="btn sec" id="cs">Bagikan file cadangan</button>`:""}</div>
+ <p class="mu" style="font-size:12.5px;margin-top:8px">Simpan file di tempat aman (Google Drive, kirim ke diri sendiri, atau komputer). File berisi seluruh data peternakan dan akun pemilik (kata sandi tersimpan terenkripsi hash, bukan teks asli). Jangan dibagikan ke orang lain.</p></div>
+ <div class="card"><h2>Pulihkan dari file</h2><p class="mu">Memulihkan akan <b>mengganti seluruh data</b> di HP ini dengan isi file cadangan. Sebelum diganti, aplikasi otomatis mengunduh cadangan data saat ini sebagai pengaman.</p><input type="file" id="pf" accept=".json,application/json" hidden><div class="btns"><button class="btn sec" id="cp">Pilih file cadangan</button></div></div>`);
+ $("#cb").onclick=async()=>{await buatFileCadangan(false);route()};
+ if($("#cs"))$("#cs").onclick=async()=>{try{const teks=await susunCadangan();await navigator.share({files:[new File([teks],"brunuxs-cadangan-"+today()+".json",{type:"application/json"})],title:"Cadangan BRUNUXS FARM CONTROL"});catatCadangan();route()}catch(e){if(e.name!=="AbortError")toast("Gagal membagikan. Gunakan tombol unduh.")}};
+ $("#cp").onclick=()=>$("#pf").click();
+ $("#pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;let r;try{r=await bacaCadangan(await bacaTeks(f))}catch(x){r={error:x.message}}
+  if(r.error)return sheet("Cadangan tidak bisa dipakai",`<p class="mu" style="margin-top:6px">${esc(r.error)}</p><p class="mu" style="margin-top:6px">Data di HP ini tidak diubah.</p>`,async()=>{},"Mengerti");
+  const c=k=>r.data[k].length;
+  sheet("Pulihkan data?",`<p class="mu" style="margin-top:6px">Cadangan dibuat ${r.dibuat?new Date(r.dibuat).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"(tanggal tidak diketahui)"}.</p>${kv("Kandang",num(c("kandang")))}${kv("Siklus",num(c("siklus")))}${kv("Catatan harian",num(c("monitoring")))}${kv("Transaksi keuangan",num(c("keuangan")))}<p class="err" style="margin-top:10px;color:var(--rd)">Seluruh data saat ini akan diganti.</p>`,async()=>{
+   await buatFileCadangan(true);await pulihkan(r.data,r.pengaturan);
+   const u=await dbGet("pengguna",user.id);if(u){user=u;farm=(await dbAll("peternakan"))[0]||null}else{localStorage.removeItem("bfc_sesi");user=farm=null}
+   ["bfc_keu_siklus","bfc_keu_kandang","bfc_lap"].forEach(k=>localStorage.removeItem(k));toast("Data berhasil dipulihkan");location.hash="#/dashboard";route()},"Ya, pulihkan")}}
+
+/* ===== Start ===== */
+addEventListener("hashchange",route);setInterval(cekNotifikasi,6e4);setTimeout(cekNotifikasi,3000);
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+mulai().catch(e=>{$("#app").innerHTML='<div class="card" style="margin:16px"><h2>Penyimpanan tidak tersedia</h2><p class="mu">'+esc(e.message)+'<br>Keluar dari mode penyamaran lalu muat ulang.</p></div>'});
+</script>
+</body>
+</html>
